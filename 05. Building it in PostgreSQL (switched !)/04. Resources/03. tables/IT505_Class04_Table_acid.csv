@@ -1,0 +1,5 @@
+﻿Letter,Promise,Seen in today's run,How PostgreSQL keeps it
+A — Atomicity,"all the statements of a transaction, or none","the sale of 3 bags was refused; after ROLLBACK, order M505-1050 was not there",changes are kept invisible and are discarded on ROLLBACK
+C — Consistency,every constraint still holds after the transaction,the stock could not become −1 (products_stock_check),constraints are checked on every change
+I — Isolation,others do not see an open transaction's changes,(not shown in one session: two sessions are needed),each statement sees only committed data
+D — Durability,"after COMMIT, the change survives a crash","the committed sale: stock 0, 1 line in M505-1050",the change is written to the WAL on disk before COMMIT answers

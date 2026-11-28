@@ -1,0 +1,6 @@
+﻿Level,What it is,In Mercadillo 505,Created by
+Server (cluster),One running PostgreSQL with all its databases,"PostgreSQL on localhost, port 5432",the installer
+Database,A separate collection of data; one connection works in one database,postgres; mercadillo,the installer; CREATE DATABASE
+Schema,A named group of tables inside a database,public,every new database
+Table,Rows and columns inside a schema,"public.customers, public.orders …",CREATE TABLE
+Role,"A user name of the whole server, with permissions",postgres (administrator); analyst,the installer; CREATE ROLE

@@ -1,0 +1,14 @@
+﻿Table,Column,Type,Why this type,Key or rule
+customers,customer_id,integer GENERATED ALWAYS AS IDENTITY,a number that the database gives,PRIMARY KEY
+customers,name,text,a name of any length,NOT NULL
+customers,email,text,an address,NOT NULL (unique: Lesson 3)
+customers,city,text,may be unknown,—
+products,product_id,integer GENERATED ALWAYS AS IDENTITY,a number that the database gives,PRIMARY KEY
+products,name,text,a product name,NOT NULL
+products,unit_price,"numeric(8,2)","money: exact, two decimals",NOT NULL
+orders,order_id,text,printed by the market (M505-1041); nobody adds it,PRIMARY KEY
+orders,order_date,date,a day; days can be compared and subtracted,NOT NULL
+orders,customer_id,integer,same type as customers.customer_id,"NOT NULL, REFERENCES customers"
+order_lines,order_id,text,same type as orders.order_id,REFERENCES orders; key part 1
+order_lines,product_id,integer,same type as products.product_id,REFERENCES products; key part 2
+order_lines,quantity,integer,whole units,NOT NULL (> 0: Lesson 3)

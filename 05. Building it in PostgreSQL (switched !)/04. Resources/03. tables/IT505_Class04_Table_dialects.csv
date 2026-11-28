@@ -1,0 +1,8 @@
+﻿Task,PostgreSQL,MariaDB / MySQL,SQL Server (T-SQL)
+A column that numbers itself,integer GENERATED ALWAYS AS IDENTITY,INT AUTO_INCREMENT,"int IDENTITY(1,1)"
+The first 5 rows of a result,… LIMIT 5,… LIMIT 5,SELECT TOP 5 …
+Load a CSV file,COPY / \copy,LOAD DATA INFILE,BULK INSERT
+Start a transaction,BEGIN;,START TRANSACTION;,BEGIN TRANSACTION;
+Join two texts,'a' || 'b',"CONCAT('a', 'b')",'a' + 'b'
+True or false,boolean,BOOLEAN (stored as TINYINT(1)),bit
+Text without a length limit,text,TEXT / LONGTEXT,nvarchar(max)

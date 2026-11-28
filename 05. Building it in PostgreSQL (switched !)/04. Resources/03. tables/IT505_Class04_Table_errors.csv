@@ -1,0 +1,13 @@
+﻿Message (the important words),It means,What to do
+Connection refused,nothing answered at that host and port,start PostgreSQL; check the port (5432)
+"password authentication failed for user ""postgres""",the server answered; user or password is wrong,check the password chosen at installation
+"database ""mercadillo"" does not exist",the server is fine; the database name is not,"create it, or check the spelling"
+"relation ""customers"" does not exist",a table is used before it exists,create the parents first
+"cannot insert a non-DEFAULT value into column ""customer_id""",the column is GENERATED ALWAYS,leave the column out of the INSERT
+"null value in column ""name"" of relation ""customers"" violates not-null constraint",a required value is missing,"give the value, or check the rule"
+"duplicate key value violates unique constraint ""customers_email_key""",the value exists already,find the existing row; do not insert it twice
+"new row for relation ""order_lines"" violates check constraint ""order_lines_quantity_check""",the condition is false for this row,correct the value
+"insert or update on table ""orders"" violates foreign key constraint ""orders_customer_id_fkey""",the parent row does not exist,"insert the parent first, or correct the number"
+"update or delete on table ""customers"" violates foreign key constraint ""orders_customer_id_fkey"" on table ""orders""",the parent still has children,"keep it, or delete the children first"
+"current transaction is aborted, commands ignored until end of transaction block",an earlier statement of the transaction failed,"ROLLBACK, correct, start again"
+CREATE DATABASE cannot run inside a transaction block,DBeaver is in manual-commit mode,switch to auto-commit for this statement

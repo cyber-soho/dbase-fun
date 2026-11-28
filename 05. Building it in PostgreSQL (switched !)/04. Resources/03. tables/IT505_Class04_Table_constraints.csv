@@ -1,0 +1,7 @@
+﻿Constraint,Rule,Written as,Real message when it refuses a row
+NOT NULL,the column is never empty,name text NOT NULL,"null value in column ""name"" of relation ""customers"" violates not-null constraint"
+UNIQUE,no two rows share the value,CONSTRAINT customers_email_key UNIQUE (email),"duplicate key value violates unique constraint ""customers_email_key"""
+CHECK,every row makes the condition true,CHECK (quantity > 0),"new row for relation ""order_lines"" violates check constraint ""order_lines_quantity_check"""
+PRIMARY KEY,unique and never empty,customer_id … PRIMARY KEY,"(unique part) duplicate key value violates unique constraint ""customers_pkey"""
+FOREIGN KEY,the value exists in the parent,REFERENCES customers (customer_id),"insert or update on table ""orders"" violates foreign key constraint ""orders_customer_id_fkey"""
+DEFAULT,a value when the INSERT gives none,DEFAULT CURRENT_DATE · DEFAULT 'new',(never refuses: it fills in a value)

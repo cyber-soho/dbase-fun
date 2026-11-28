@@ -1,0 +1,5 @@
+﻿column_name,data_type,is_nullable,column_default
+order_id,text,NO,
+order_date,date,NO,CURRENT_DATE
+customer_id,integer,NO,
+status,text,NO,'new'::text

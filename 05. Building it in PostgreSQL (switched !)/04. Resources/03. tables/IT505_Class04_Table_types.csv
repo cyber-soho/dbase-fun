@@ -1,0 +1,8 @@
+﻿Kind of value,PostgreSQL type,Column of Mercadillo 505,Accepted / refused
+Whole number,integer · bigint,"quantity, customer_id","3, 1041 — refuses '2.5' from a file"
+Exact decimal,"numeric(8,2)",unit_price,"7.40, 9.80"
+Approximate number,real · double precision,(a temperature),0.1 + 0.2 = 0.30000000000000004
+Text,text · varchar(n),"name, email, order_id","M505-1041, Lucía Fernández"
+Day,date,order_date,2026-11-21 — refuses 2026-02-31
+Day and time,timestamp,(a delivery time),2026-11-21 18:30:00
+True or false,boolean,(is_active),"true, false"

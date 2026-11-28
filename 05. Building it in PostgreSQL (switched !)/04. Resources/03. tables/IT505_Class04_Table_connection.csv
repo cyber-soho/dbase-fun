@@ -1,0 +1,6 @@
+﻿Value,Meaning,In class,"If it is wrong, the message contains"
+Host,The computer on which the server runs,localhost,Connection refused (or: could not translate host name)
+Port,The number of the PostgreSQL service on that computer,5432,Connection refused
+Database,The database to work in,"postgres, then mercadillo","database ""…"" does not exist"
+User,The role that logs in,postgres,"password authentication failed for user ""…"""
+Password,"The password of that role, chosen at installation",(yours),"password authentication failed for user ""…"""

@@ -1,0 +1,13 @@
+﻿number,statement,kind,what it changes
+1,SELECT version();,DQL,nothing: it only reads
+2,CREATE DATABASE mercadillo;,DDL,the structure: a new database
+3,"CREATE TABLE customers (customer_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL, email text NOT NULL, city text);",DDL,the structure: a new table
+4,"INSERT INTO customers (name, email, city) VALUES ('Lucía Fernández', 'lucia.fernandez@example.es', 'Madrid');",DML,the rows: one new customer
+5,"SELECT name, city FROM customers;",DQL,nothing: it only reads
+6,GRANT SELECT ON customers TO analyst;,DCL,permissions: the analyst may read
+7,BEGIN;,TCL,the next changes are kept together
+8,UPDATE customers SET city = 'Getafe' WHERE email = 'lucia.fernandez@example.es';,DML,the rows: one city
+9,DELETE FROM customers WHERE city IS NULL;,DML,the rows: customers without a city
+10,COMMIT;,TCL,makes changes 8 and 9 permanent
+11,ALTER TABLE customers ADD COLUMN phone text;,DDL,the structure: a new column
+12,REVOKE SELECT ON customers FROM analyst;,DCL,permissions: the analyst may no longer read

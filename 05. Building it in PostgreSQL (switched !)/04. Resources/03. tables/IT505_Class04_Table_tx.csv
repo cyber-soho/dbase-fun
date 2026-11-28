@@ -1,0 +1,7 @@
+﻿Statement,What it does,Real answer
+BEGIN;,starts a transaction,BEGIN
+COMMIT;,makes every change since BEGIN permanent,COMMIT
+ROLLBACK;,cancels every change since BEGIN,ROLLBACK
+(any statement after an error),refused until the transaction ends,"current transaction is aborted, commands ignored until end of transaction block"
+(no BEGIN),autocommit: each statement is its own transaction,the change is permanent at once
+DBeaver manual commit,nothing is permanent until you press Commit,a counter of pending statements on the toolbar

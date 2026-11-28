@@ -1,0 +1,14 @@
+﻿table_name,column_name,data_type,is_nullable
+customers,customer_id,integer,NO
+customers,name,text,NO
+customers,email,text,NO
+customers,city,text,YES
+order_lines,order_id,text,NO
+order_lines,product_id,integer,NO
+order_lines,quantity,integer,NO
+orders,order_id,text,NO
+orders,order_date,date,NO
+orders,customer_id,integer,NO
+products,product_id,integer,NO
+products,name,text,NO
+products,unit_price,numeric,NO

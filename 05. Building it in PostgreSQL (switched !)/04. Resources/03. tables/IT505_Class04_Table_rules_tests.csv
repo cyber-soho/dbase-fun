@@ -1,0 +1,9 @@
+﻿Business rule,Constraint,Bad row tried,Real answer of PostgreSQL
+Every customer has a name,name text NOT NULL,a customer without a name,"null value in column ""name"" of relation ""customers"" violates not-null constraint"
+One customer per e-mail address,"UNIQUE (email), named customers_email_key",Lucía's address a second time,"duplicate key value violates unique constraint ""customers_email_key"""
+A quantity is at least one,CHECK (quantity > 0),a quantity of 0,"new row for relation ""order_lines"" violates check constraint ""order_lines_quantity_check"""
+"A status is new, shipped, delivered or cancelled",CHECK (status IN (…)),the status lost,"new row for relation ""orders"" violates check constraint ""orders_status_check"""
+An order belongs to an existing customer,REFERENCES customers,an order for customer 99,"violates foreign key constraint ""orders_customer_id_fkey"" — Key (customer_id)=(99) is not present"
+A customer who has orders is never deleted,ON DELETE NO ACTION (the default),delete customer 1,"Key (customer_id)=(1) is still referenced from table ""orders"""
+The lines of an order go with the order,ON DELETE CASCADE,delete order M505-1043,DELETE 1 — and the order has 0 lines afterwards
+A new order is dated today and starts as new,"DEFAULT CURRENT_DATE, DEFAULT 'new'",an order with no date and no status,M505-1044 | 2026-11-25 | new

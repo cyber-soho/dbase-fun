@@ -1,0 +1,182 @@
+IT 505 · Class 4 — the real answers behind the game
+Produced on 25 November 2026 by PostgreSQL 16.15 (the same version as the four examples). Fictional data (Mercadillo 505).
+
+========================================================================
+Mission 1 — the connection messages (psql, server on localhost port 5432)
+========================================================================
+wrong port (5433):        psql: error: connection to server at "localhost" (127.0.0.1), port 5433 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+wrong password:           psql: error: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+database not created yet: psql: error: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  database "mercadillo" does not exist
+all five values correct:  SELECT version(); -> PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+
+========================================================================
+Mission 3 — “You are the database”: the eight statements in the game's order
+Before: schema.sql and the ALTER and INSERT statements of rules_and_index.sql (customers 1 to 3, products 1 to 3, orders M505-1041 to M505-1043).
+========================================================================
+
+INSERT INTO customers (name, email) VALUES (NULL, 'ana.lopez@example.es');
+-- answer:
+ERROR:  null value in column "name" of relation "customers" violates not-null constraint
+DETAIL:  Failing row contains (4, null, ana.lopez@example.es, null).
+
+INSERT INTO customers (name, email, city) VALUES ('Carmen Díaz', 'carmen.diaz@example.es', 'Madrid');
+-- answer:
+INSERT 0 1
+
+SELECT customer_id, name FROM customers WHERE email = 'carmen.diaz@example.es';
+-- answer:
+ customer_id |    name     
+-------------+-------------
+           5 | Carmen Díaz
+(1 row)
+
+INSERT INTO customers (name, email, city) VALUES ('Lucía F.', 'lucia.fernandez@example.es', 'Madrid');
+-- answer:
+ERROR:  duplicate key value violates unique constraint "customers_email_key"
+DETAIL:  Key (email)=(lucia.fernandez@example.es) already exists.
+
+INSERT INTO order_lines (order_id, product_id, quantity) VALUES ('M505-1042', 1, 0);
+-- answer:
+ERROR:  new row for relation "order_lines" violates check constraint "order_lines_quantity_check"
+DETAIL:  Failing row contains (M505-1042, 1, 0).
+
+UPDATE orders SET status = 'lost' WHERE order_id = 'M505-1041';
+-- answer:
+ERROR:  new row for relation "orders" violates check constraint "orders_status_check"
+DETAIL:  Failing row contains (M505-1041, 2026-11-21, 1, lost).
+
+INSERT INTO orders (order_id, customer_id) VALUES ('M505-1099', 99);
+-- answer:
+ERROR:  insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+DETAIL:  Key (customer_id)=(99) is not present in table "customers".
+
+INSERT INTO orders (order_id, order_date, customer_id) VALUES ('M505-1045', '2026-11-26', 5);
+-- answer:
+INSERT 0 1
+
+SELECT order_id, order_date, customer_id, status FROM orders WHERE order_id = 'M505-1045';
+-- answer:
+ order_id  | order_date | customer_id | status 
+-----------+------------+-------------+--------
+ M505-1045 | 2026-11-26 |           5 | new
+(1 row)
+
+DELETE FROM customers WHERE customer_id = 1;
+-- answer:
+ERROR:  update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"
+DETAIL:  Key (customer_id)=(1) is still referenced from table "orders".
+
+SELECT last_value FROM customers_customer_id_seq;
+-- answer:
+ last_value 
+------------
+          6
+(1 row)
+
+========================================================================
+Mission 2 — parents first, types, and the integer 2.5
+On an empty database.
+========================================================================
+
+CREATE TABLE customers (
+  customer_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name        text NOT NULL,
+  email       text NOT NULL,
+  city        text
+);
+-- answer:
+CREATE TABLE
+
+CREATE TABLE orders (
+  order_id    text PRIMARY KEY,
+  order_date  date NOT NULL,
+  customer_id integer NOT NULL REFERENCES customers (customer_id)
+);
+-- answer:
+CREATE TABLE
+
+CREATE TABLE order_lines (
+  order_id    text    NOT NULL REFERENCES orders (order_id),
+  product_id  integer NOT NULL REFERENCES products (product_id),
+  quantity    integer NOT NULL,
+  PRIMARY KEY (order_id, product_id)
+);
+-- answer:
+ERROR:  relation "products" does not exist
+
+CREATE TABLE orders_copy (
+  order_id    text PRIMARY KEY,
+  order_date  date NOT NULL,
+  customer_id text NOT NULL REFERENCES customers (customer_id)
+);
+-- answer:
+ERROR:  foreign key constraint "orders_copy_customer_id_fkey" cannot be implemented
+DETAIL:  Key columns "customer_id" and "customer_id" are of incompatible types: text and integer.
+
+CREATE TABLE products (
+  product_id  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name        text NOT NULL,
+  unit_price  numeric(8,2) NOT NULL
+);
+-- answer:
+CREATE TABLE
+
+CREATE TABLE order_lines (
+  order_id    text    NOT NULL REFERENCES orders (order_id),
+  product_id  integer NOT NULL REFERENCES products (product_id),
+  quantity    integer NOT NULL,
+  PRIMARY KEY (order_id, product_id)
+);
+-- answer:
+CREATE TABLE
+
+DROP TABLE customers;
+-- answer:
+ERROR:  cannot drop table customers because other objects depend on it
+DETAIL:  constraint orders_customer_id_fkey on table orders depends on table customers
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+
+SELECT DATE '2026-02-31';
+-- answer:
+ERROR:  date/time field value out of range: "2026-02-31"
+LINE 1: SELECT DATE '2026-02-31';
+                    ^
+
+SELECT '08001'::integer AS postal_code;
+-- answer:
+ postal_code 
+-------------
+        8001
+(1 row)
+
+SELECT '2.5'::integer;
+-- answer:
+ERROR:  invalid input syntax for type integer: "2.5"
+LINE 1: SELECT '2.5'::integer;
+               ^
+
+CREATE TEMP TABLE q (quantity integer);
+-- answer:
+CREATE TABLE
+
+INSERT INTO q VALUES (2.5);
+-- answer:
+INSERT 0 1
+
+SELECT quantity FROM q;
+-- answer:
+ quantity 
+----------
+        3
+(1 row)
+
+DROP TABLE order_lines;
+-- answer:
+DROP TABLE
+
+Educational material — Cyber.SoHo / Asen Grozdanov. © 2026 Cyber.SoHo. All rights reserved. This course teaches database design and SQL. Work on your own computer or in the course environment, with the fictional Mercadillo 505 data or with open data whose licence you can name; never load personal information about real people into a course database. Download every tool from its official site and respect its licence. You alone are responsible for your actions and your equipment.
+Full terms: https://cyber-soho.github.io/prevmon/00.01.%20cyber.soho%20-%20legal.html
+
+© 2026 | From the Industry to the Classroom — Building the Next Generation of IT Pros.
+ALL Rights Reserverd.

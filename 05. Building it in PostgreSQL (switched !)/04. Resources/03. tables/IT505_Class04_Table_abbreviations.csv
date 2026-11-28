@@ -1,0 +1,34 @@
+﻿Abbreviation,Meaning,Note
+ACID,"Atomicity, Consistency, Isolation, Durability","The four guarantees of a transaction: all or nothing, rules kept, no interference, saved for good."
+APA,American Psychological Association,The citation style required for the sources of the lab reports.
+CLI,Command-Line Interface,"A program that you use by typing commands, such as psql."
+CSV,Comma-Separated Values,A text file with one record per line and commas between the values.
+DBA,Database Administrator,"The person who installs, protects, backs up and tunes the database server."
+DBMS,Database Management System,"The software that stores, protects and serves a database: PostgreSQL, MariaDB, SQL Server, SQLite, DuckDB."
+DCL,Data Control Language,"The statements that give and take permissions: GRANT, REVOKE."
+DDL,Data Definition Language,"The statements that define structures: CREATE, ALTER, DROP."
+DML,Data Manipulation Language,"The statements that change rows: INSERT, UPDATE, DELETE."
+DQL,Data Query Language,The statement that reads: SELECT.
+FK,Foreign Key,A column whose values must exist as primary-key values in another table.
+GDPR,General Data Protection Regulation,Regulation (EU) 2016/679 on the protection of personal data.
+GIF,Graphics Interchange Format,A picture format that can hold a short animation.
+GUI,Graphical User Interface,"A program that you use with windows and the mouse, such as DBeaver."
+HTML,HyperText Markup Language,The language of web pages; the format of the interactive files of this class.
+IEC,International Electrotechnical Commission,The international body that publishes the SQL standard together with the ISO.
+ISO,International Organization for Standardization,The international body that publishes the SQL standard together with the IEC.
+JDBC,Java Database Connectivity,"The standard way in which a Java program, such as DBeaver, talks to a database; each DBMS provides a JDBC driver."
+MCQ,Multiple-Choice Question,A question with exactly one right answer.
+MSQ,Multiple-Select Question,A question with several right answers; their number is given in round brackets.
+PDF,Portable Document Format,The file format of the printable copies.
+PK,Primary Key,The column or columns chosen to identify each row of a table.
+PNG,Portable Network Graphics,A picture stored as pixels without loss.
+RDBMS,Relational Database Management System,A DBMS that stores data as related tables and is queried with SQL. PostgreSQL is one.
+SQL,Structured Query Language,"The language used to define, change, query and protect relational data; standardised as ISO/IEC 9075."
+SVG,Scalable Vector Graphics,"A picture stored as shapes, sharp at any size."
+T-SQL,Transact-SQL,The dialect of SQL of Microsoft SQL Server.
+TCL,Transaction Control Language,"The statements that group changes and decide when they become permanent: BEGIN, COMMIT, ROLLBACK."
+TCP,Transmission Control Protocol,"The network protocol over which a client reaches the server; the server listens on a TCP port, 5432 for PostgreSQL."
+URL,Uniform Resource Locator,The address of a web page.
+UTF-8,8-bit Unicode Transformation Format,"The usual encoding of text files; it stores á, ñ and ó correctly."
+WAL,Write-Ahead Log,The file in which PostgreSQL writes every change before it changes the tables; it is how committed work survives a crash.
+XP,experience points,The points collected in the game.

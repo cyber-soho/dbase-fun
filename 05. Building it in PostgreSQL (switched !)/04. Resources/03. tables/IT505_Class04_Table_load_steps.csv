@@ -1,0 +1,13 @@
+﻿Step,Statement,Real answer of PostgreSQL
+1 · Empty the four tables,"TRUNCATE order_lines, orders, products, customers RESTART IDENTITY",TRUNCATE TABLE
+2 · Staging table,CREATE TABLE staging_orders (13 columns of type text),CREATE TABLE
+3 · Load the file,"\copy staging_orders FROM 'C:/IT505/m505_weekend.csv' WITH (FORMAT csv, HEADER true)",COPY 12
+4 · Profile,"count lines, distinct customers, distinct orders",12 · 7 · 9
+"5 · Fill customers, first try",INSERT INTO customers … SELECT DISTINCT …,"duplicate key value violates unique constraint ""customers_email_key"" — Key (email)=(javier.ortega@example.es); 0 customers stored"
+6 · Repair the spelling,UPDATE staging_orders SET city = 'Madrid' WHERE lower(city) = 'madrid' AND city <> 'Madrid',UPDATE 1
+7 · Fill customers again,"the same INSERT … SELECT DISTINCT, ORDER BY customer_name",INSERT 0 7 — numbered 8 to 14
+"8 · Fill products, orders, order lines","INSERT … SELECT DISTINCT, with JOIN to find the new numbers",INSERT 0 5 · INSERT 0 9 · INSERT 0 11
+9 · Row-count check,lines in the file · distinct lines · loaded order lines,12 · 11 · 11
+10 · Practice delete,BEGIN; DELETE FROM order_lines; … ROLLBACK;,DELETE 11 → 0 → 11 again
+"11 · Sale of 3 bags, 2 in stock",BEGIN; order; line; UPDATE stock = stock − 3 …,"violates check constraint ""products_stock_check"" → aborted → ROLLBACK → order not stored"
+12 · Sale of 2 bags,BEGIN; order; line; UPDATE stock = stock − 2; COMMIT;,"COMMIT — stock 0, 1 line in M505-1050"

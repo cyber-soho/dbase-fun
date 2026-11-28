@@ -1,0 +1,7 @@
+﻿Task,PostgreSQL,SQL Server (T-SQL)
+Automatic number,customer_id integer GENERATED ALWAYS AS IDENTITY,"customer_id int IDENTITY(1,1)"
+Bulk load of a CSV file,COPY … FROM (server) or \copy … FROM (psql),BULK INSERT … FROM
+Start a transaction,BEGIN;  (or START TRANSACTION;),BEGIN TRANSACTION;
+The first rows of a result,… LIMIT 5,SELECT TOP 5 …
+Text type without a length,text,nvarchar(max)
+True or false,boolean,bit

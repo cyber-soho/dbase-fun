@@ -1,0 +1,3 @@
+﻿Plan,How the rows are found,Rows read in the table,Rows returned,Real output
+Seq Scan (no index),every row is read and tested against the filter,"200,000",40,Seq Scan on order_archive (actual rows=40 loops=1) / Filter: (customer_id = 42) / Rows Removed by Filter: 199960
+Bitmap Index Scan + Bitmap Heap Scan,the index gives the 40 locations; only their pages are read,40,40,Bitmap Heap Scan on order_archive (actual rows=40 loops=1) / Recheck Cond: (customer_id = 42) / Heap Blocks: exact=40 / ->  Bitmap Index Scan on order_archive_customer_idx (actual rows=40 loops=1) / Index Cond: (customer_id = 42)

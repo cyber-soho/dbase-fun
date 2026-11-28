@@ -1,0 +1,6 @@
+﻿Rule,Effect on the child rows,Choose it when,Mercadillo 505
+NO ACTION (default),the delete is refused while children exist,the children are records that must stay,orders → customers
+RESTRICT,"refused at once, even inside a transaction","as NO ACTION, with no delayed check",—
+CASCADE,the children are deleted with the parent,the children have no meaning without the parent,order_lines → orders
+SET NULL,the children stay; their foreign key becomes empty,the relationship is optional (the column may be empty),a referral: customers.referred_by
+SET DEFAULT,the foreign key takes its default value,rarely: a default parent exists,—

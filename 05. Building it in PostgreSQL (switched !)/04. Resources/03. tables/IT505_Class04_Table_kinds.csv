@@ -1,0 +1,6 @@
+﻿Kind,Name,Statements,What it changes,Example in Mercadillo 505
+DDL,Data Definition Language,"CREATE, ALTER, DROP","the structure: databases, tables, columns",CREATE TABLE customers (…);
+DML,Data Manipulation Language,"INSERT, UPDATE, DELETE",the rows,UPDATE customers SET city = 'Getafe' WHERE …;
+DQL,Data Query Language,SELECT,nothing: it only reads,"SELECT name, city FROM customers;"
+DCL,Data Control Language,"GRANT, REVOKE",the permissions of a role,GRANT SELECT ON customers TO analyst;
+TCL,Transaction Control Language,"BEGIN, COMMIT, ROLLBACK",when changes become permanent,BEGIN; … COMMIT;
