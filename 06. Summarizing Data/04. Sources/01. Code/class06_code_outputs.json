@@ -1,0 +1,332 @@
+{
+ "code1": {
+  "ranges": [
+   [
+    5,
+    13
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    23,
+    29
+   ],
+   [
+    31,
+    37
+   ],
+   [
+    39,
+    45
+   ],
+   [
+    47,
+    53
+   ],
+   [
+    55,
+    61
+   ],
+   [
+    63,
+    69
+   ],
+   [
+    71,
+    85
+   ],
+   [
+    87,
+    99
+   ]
+  ],
+  "outs": [
+   {
+    "label": "Show the nine lines of Saturday 21 November",
+    "out": "order_id  |        product        | unit_price | quantity \n-----------+-----------------------+------------+----------\n M505-1041 | Olive oil 1 L         |       9.80 |        2\n M505-1041 | Sourdough loaf        |       4.20 |        1\n M505-1042 | Manchego cheese 250 g |       7.50 |        1\n M505-1043 | Honey 500 g           |       6.90 |        1\n M505-1044 | Oranges 2 kg          |       3.60 |        3\n M505-1045 | Almonds 200 g         |       5.40 |         \n M505-1046 | Olive oil 1 L         |       9.80 |        1\n M505-1047 | Honey 500 g           |       6.90 |        1\n M505-1047 | Sourdough loaf        |       4.20 |        2\n(9 rows)",
+    "error": false
+   },
+   {
+    "label": "COUNT(*) — count the rows",
+    "out": "lines \n-------\n     9\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "COUNT(quantity) — count the known values",
+    "out": "lines_with_quantity \n---------------------\n                   8\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "COUNT(DISTINCT order_id) — count the orders",
+    "out": "orders \n--------\n      7\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "SUM(quantity) — add the units",
+    "out": "units \n-------\n    12\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "SUM(unit_price * quantity) — the sales value",
+    "out": "sales_value \n-------------\n       74.10\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "ROUND(AVG(quantity), 2) — the average quantity",
+    "out": "avg_quantity \n--------------\n         1.50\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "MIN and MAX — cheapest and dearest unit price",
+    "out": "cheapest | dearest \n----------+---------\n     3.60 |    9.80\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "The five numbers of the week 16–22 November",
+    "out": "orders | customers | units | sales_value | avg_basket \n--------+-----------+-------+-------------+------------\n     45 |        40 |   222 |     1214.70 |      26.99\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "The same five numbers for the whole table",
+    "out": "orders | customers | units | sales_value | avg_basket \n--------+-----------+-------+-------------+------------\n    718 |       154 |  3820 |    20764.50 |      28.92\n(1 row)",
+    "error": false
+   }
+  ]
+ },
+ "code2": {
+  "ranges": [
+   [
+    5,
+    13
+   ],
+   [
+    15,
+    25
+   ],
+   [
+    27,
+    35
+   ],
+   [
+    37,
+    49
+   ],
+   [
+    51,
+    57
+   ],
+   [
+    59,
+    67
+   ],
+   [
+    69,
+    77
+   ]
+  ],
+  "outs": [
+   {
+    "label": "The Saturday lines, sorted by category",
+    "out": "category       |        product        | unit_price | quantity \n----------------------+-----------------------+------------+----------\n Bakery               | Sourdough loaf        |       4.20 |        1\n Bakery               | Sourdough loaf        |       4.20 |        2\n Dairy and eggs       | Manchego cheese 250 g |       7.50 |        1\n Fruit and vegetables | Oranges 2 kg          |       3.60 |        3\n Pantry               | Olive oil 1 L         |       9.80 |        2\n Pantry               | Honey 500 g           |       6.90 |        1\n Pantry               | Almonds 200 g         |       5.40 |         \n Pantry               | Olive oil 1 L         |       9.80 |        1\n Pantry               | Honey 500 g           |       6.90 |        1\n(9 rows)",
+    "error": false
+   },
+   {
+    "label": "GROUP BY category on the Saturday lines",
+    "out": "category       | lines | units | sales_value \n----------------------+-------+-------+-------------\n Bakery               |     2 |     3 |       12.60\n Dairy and eggs       |     1 |     1 |        7.50\n Fruit and vegetables |     1 |     3 |       10.80\n Pantry               |     5 |     5 |       43.20\n(4 rows)",
+    "error": false
+   },
+   {
+    "label": "Sales value per category — the whole table",
+    "out": "category       | sales_value \n----------------------+-------------\n Crafts               |     5247.00\n Pantry               |     4546.40\n Bakery               |     2948.30\n Dairy and eggs       |     2871.20\n Drinks               |     2795.90\n Fruit and vegetables |     2355.70\n(6 rows)",
+    "error": false
+   },
+   {
+    "label": "Orders and sales value per month — grouping by a calculation",
+    "out": "month | orders | sales_value \n-------+--------+-------------\n     9 |    221 |     6407.90\n    10 |    300 |     8573.60\n    11 |    197 |     5783.00\n(3 rows)",
+    "error": false
+   },
+   {
+    "label": "The rule error (on purpose)",
+    "out": "ERROR:  column \"sales.product\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT category, product, SUM(quantity) AS units\n                         ^",
+    "error": true
+   },
+   {
+    "label": "Fix 1 — aggregate the column",
+    "out": "category       | products | units \n----------------------+----------+-------\n Bakery               |        5 |   561\n Crafts               |        5 |   514\n Dairy and eggs       |        5 |   602\n Drinks               |        5 |   524\n Fruit and vegetables |        7 |   762\n Pantry               |        8 |   857\n(6 rows)",
+    "error": false
+   },
+   {
+    "label": "Fix 2 — group by two columns",
+    "out": "category       |  status   | lines \n----------------------+-----------+-------\n Bakery               | cancelled |    12\n Bakery               | delivered |   251\n Bakery               | returned  |    10\n Bakery               | shipped   |     3\n Crafts               | cancelled |    11\n Crafts               | delivered |   248\n Crafts               | returned  |    11\n Crafts               | shipped   |     6\n   … 16 more rows, not shown here (the full output is in class06_code_outputs_full.txt) …\n(24 rows)",
+    "error": false
+   }
+  ]
+ },
+ "code3": {
+  "ranges": [
+   [
+    5,
+    9
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    19,
+    27
+   ],
+   [
+    29,
+    39
+   ],
+   [
+    41,
+    57
+   ],
+   [
+    59,
+    67
+   ],
+   [
+    69,
+    79
+   ],
+   [
+    81,
+    93
+   ]
+  ],
+  "outs": [
+   {
+    "label": "FROM — how many rows enter the query",
+    "out": "rows_after_from \n-----------------\n            1937\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "WHERE — keep the lines of delivered or shipped orders",
+    "out": "rows_after_where \n------------------\n             1772\n(1 row)",
+    "error": false
+   },
+   {
+    "label": "GROUP BY — one group per customer",
+    "out": "customer_name   | orders \n-------------------+--------\n Adrián Gutiérrez  |      4\n Adrián Muñoz      |      1\n Adrián Núñez      |      1\n Adrián Prieto     |      4\n Adrián Ruiz       |      6\n Aitana Gil        |      6\n Aitana Muñoz      |      4\n Aitana Ramos      |      2\n   … 146 more rows, not shown here (the full output is in class06_code_outputs_full.txt) …\n(154 rows)",
+    "error": false
+   },
+   {
+    "label": "HAVING — keep the customers with at least 10 orders",
+    "out": "customer_name | orders \n---------------+--------\n Marina Rubio  |     10\n Víctor Cano   |     10\n Víctor Moreno |     10\n(3 rows)",
+    "error": false
+   },
+   {
+    "label": "SELECT and ORDER BY — the final voucher list",
+    "out": "customer_name | orders \n---------------+--------\n Marina Rubio  |     10\n Víctor Cano   |     10\n Víctor Moreno |     10\n(3 rows)",
+    "error": false
+   },
+   {
+    "label": "Error 1 (on purpose) — an aggregate in WHERE",
+    "out": "ERROR:  aggregate functions are not allowed in WHERE\nLINE 3: WHERE COUNT(DISTINCT order_id) >= 10\n              ^",
+    "error": true
+   },
+   {
+    "label": "Error 2 (on purpose) — an alias in HAVING",
+    "out": "ERROR:  column \"orders\" does not exist\nLINE 5: HAVING orders >= 10;\n               ^\nHINT:  Perhaps you meant to reference the column \"sales.order_id\".",
+    "error": true
+   },
+   {
+    "label": "Top 5 products by revenue",
+    "out": "product        | revenue \n-----------------------+---------\n Esparto basket        | 1683.50\n Ceramic bowl          | 1148.00\n Olive oil 1 L         | 1127.00\n Manchego cheese 250 g |  945.00\n Almond cake           |  940.50\n(5 rows)",
+    "error": false
+   }
+  ]
+ },
+ "code4": {
+  "ranges": [
+   [
+    7,
+    18
+   ],
+   [
+    20,
+    25
+   ],
+   [
+    27,
+    30
+   ],
+   [
+    32,
+    41
+   ],
+   [
+    43,
+    52
+   ],
+   [
+    54,
+    61
+   ],
+   [
+    63,
+    70
+   ],
+   [
+    72,
+    83
+   ],
+   [
+    85,
+    100
+   ]
+  ],
+  "outs": [
+   {
+    "label": "Import the libraries and open DuckDB",
+    "out": "=== 1. DuckDB v2.0.1 connected",
+    "error": false
+   },
+   {
+    "label": "Load the data file into a table",
+    "out": "=== 2. sales: 1937 rows loaded",
+    "error": false
+   },
+   {
+    "label": "Write the definitions once",
+    "out": "=== 3. Definitions: revenue = SUM(unit_price * quantity) WHERE status IN ('delivered', 'shipped') | order = one order_id | basket = revenue / orders",
+    "error": false
+   },
+   {
+    "label": "The headline numbers",
+    "out": "=== 4. Headline: orders 655 | customers 154 | units 3486 | revenue 19006.00 | avg basket 29.02",
+    "error": false
+   },
+   {
+    "label": "Revenue per month",
+    "out": "=== 5. Per month: [(9, 201, 5908.5), (10, 272, 7716.0), (11, 182, 5381.5)]",
+    "error": false
+   },
+   {
+    "label": "Revenue per category",
+    "out": "=== 6. Per category: [('Crafts', 217, 4867.5), ('Pantry', 316, 4202.1), ('Dairy and eggs', 238, 2631.0), ('Bakery', 224, 2597.6), ('Drinks', 209, 2590.6), ('Fruit and vegetables', 286, 2117.2)]",
+    "error": false
+   },
+   {
+    "label": "Top 5 products",
+    "out": "=== 7. Top 5: [('Esparto basket', 91, 1683.5), ('Ceramic bowl', 82, 1148.0), ('Olive oil 1 L', 115, 1127.0), ('Manchego cheese 250 g', 126, 945.0), ('Almond cake', 99, 940.5)]",
+    "error": false
+   },
+   {
+    "label": "Check the report",
+    "out": "=== 8. Checks: months 19006.0 = categories 19006.0 = headline 19006.0 OK | orders per category 1490 > 655 (overlap expected)",
+    "error": false
+   },
+   {
+    "label": "Draw and save the chart",
+    "out": "=== 9. Chart saved: class06_report_chart.png",
+    "error": false
+   }
+  ]
+ }
+}

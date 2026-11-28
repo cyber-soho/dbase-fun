@@ -1,0 +1,481 @@
+IT 505 · Class 6 — real outputs of the four code examples (PostgreSQL 16.15 via psql; Example 4: Python 3 + DuckDB 2.0.1)
+
+=== ex1_monday_numbers.sql · step 1 · Show the nine lines of Saturday 21 November
+SELECT order_id, product, unit_price, quantity
+FROM sales
+WHERE order_date = DATE '2026-11-21'
+ORDER BY order_id, product;
+order_id  |        product        | unit_price | quantity 
+-----------+-----------------------+------------+----------
+ M505-1041 | Olive oil 1 L         |       9.80 |        2
+ M505-1041 | Sourdough loaf        |       4.20 |        1
+ M505-1042 | Manchego cheese 250 g |       7.50 |        1
+ M505-1043 | Honey 500 g           |       6.90 |        1
+ M505-1044 | Oranges 2 kg          |       3.60 |        3
+ M505-1045 | Almonds 200 g         |       5.40 |         
+ M505-1046 | Olive oil 1 L         |       9.80 |        1
+ M505-1047 | Honey 500 g           |       6.90 |        1
+ M505-1047 | Sourdough loaf        |       4.20 |        2
+(9 rows)
+
+=== ex1_monday_numbers.sql · step 2 · COUNT(*) — count the rows
+SELECT COUNT(*) AS lines
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+lines 
+-------
+     9
+(1 row)
+
+=== ex1_monday_numbers.sql · step 3 · COUNT(quantity) — count the known values
+SELECT COUNT(quantity) AS lines_with_quantity
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+lines_with_quantity 
+---------------------
+                   8
+(1 row)
+
+=== ex1_monday_numbers.sql · step 4 · COUNT(DISTINCT order_id) — count the orders
+SELECT COUNT(DISTINCT order_id) AS orders
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+orders 
+--------
+      7
+(1 row)
+
+=== ex1_monday_numbers.sql · step 5 · SUM(quantity) — add the units
+SELECT SUM(quantity) AS units
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+units 
+-------
+    12
+(1 row)
+
+=== ex1_monday_numbers.sql · step 6 · SUM(unit_price * quantity) — the sales value
+SELECT SUM(unit_price * quantity) AS sales_value
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+sales_value 
+-------------
+       74.10
+(1 row)
+
+=== ex1_monday_numbers.sql · step 7 · ROUND(AVG(quantity), 2) — the average quantity
+SELECT ROUND(AVG(quantity), 2) AS avg_quantity
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+avg_quantity 
+--------------
+         1.50
+(1 row)
+
+=== ex1_monday_numbers.sql · step 8 · MIN and MAX — cheapest and dearest unit price
+SELECT MIN(unit_price) AS cheapest, MAX(unit_price) AS dearest
+FROM sales
+WHERE order_date = DATE '2026-11-21';
+cheapest | dearest 
+----------+---------
+     3.60 |    9.80
+(1 row)
+
+=== ex1_monday_numbers.sql · step 9 · The five numbers of the week 16–22 November
+SELECT COUNT(DISTINCT order_id) AS orders,
+       COUNT(DISTINCT customer_email) AS customers,
+       SUM(quantity) AS units,
+       SUM(unit_price * quantity) AS sales_value,
+       ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket
+FROM sales
+WHERE order_date BETWEEN DATE '2026-11-16' AND DATE '2026-11-22';
+orders | customers | units | sales_value | avg_basket 
+--------+-----------+-------+-------------+------------
+     45 |        40 |   222 |     1214.70 |      26.99
+(1 row)
+
+=== ex1_monday_numbers.sql · step 10 · The same five numbers for the whole table
+SELECT COUNT(DISTINCT order_id) AS orders,
+       COUNT(DISTINCT customer_email) AS customers,
+       SUM(quantity) AS units,
+       SUM(unit_price * quantity) AS sales_value,
+       ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket
+FROM sales;
+orders | customers | units | sales_value | avg_basket 
+--------+-----------+-------+-------------+------------
+    718 |       154 |  3820 |    20764.50 |      28.92
+(1 row)
+
+=== ex2_category_board.sql · step 1 · The Saturday lines, sorted by category
+SELECT category, product, unit_price, quantity
+FROM sales
+WHERE order_date = DATE '2026-11-21'
+ORDER BY category, order_id, product;
+category       |        product        | unit_price | quantity 
+----------------------+-----------------------+------------+----------
+ Bakery               | Sourdough loaf        |       4.20 |        1
+ Bakery               | Sourdough loaf        |       4.20 |        2
+ Dairy and eggs       | Manchego cheese 250 g |       7.50 |        1
+ Fruit and vegetables | Oranges 2 kg          |       3.60 |        3
+ Pantry               | Olive oil 1 L         |       9.80 |        2
+ Pantry               | Honey 500 g           |       6.90 |        1
+ Pantry               | Almonds 200 g         |       5.40 |         
+ Pantry               | Olive oil 1 L         |       9.80 |        1
+ Pantry               | Honey 500 g           |       6.90 |        1
+(9 rows)
+
+=== ex2_category_board.sql · step 2 · GROUP BY category on the Saturday lines
+SELECT category, COUNT(*) AS lines, SUM(quantity) AS units, SUM(unit_price * quantity) AS sales_value
+FROM sales
+WHERE order_date = DATE '2026-11-21'
+GROUP BY category
+ORDER BY category;
+category       | lines | units | sales_value 
+----------------------+-------+-------+-------------
+ Bakery               |     2 |     3 |       12.60
+ Dairy and eggs       |     1 |     1 |        7.50
+ Fruit and vegetables |     1 |     3 |       10.80
+ Pantry               |     5 |     5 |       43.20
+(4 rows)
+
+=== ex2_category_board.sql · step 3 · Sales value per category — the whole table
+SELECT category, SUM(unit_price * quantity) AS sales_value
+FROM sales
+GROUP BY category
+ORDER BY sales_value DESC;
+category       | sales_value 
+----------------------+-------------
+ Crafts               |     5247.00
+ Pantry               |     4546.40
+ Bakery               |     2948.30
+ Dairy and eggs       |     2871.20
+ Drinks               |     2795.90
+ Fruit and vegetables |     2355.70
+(6 rows)
+
+=== ex2_category_board.sql · step 4 · Orders and sales value per month — grouping by a calculation
+SELECT EXTRACT(MONTH FROM order_date) AS month,
+       COUNT(DISTINCT order_id) AS orders,
+       SUM(unit_price * quantity) AS sales_value
+FROM sales
+GROUP BY EXTRACT(MONTH FROM order_date)
+ORDER BY month;
+month | orders | sales_value 
+-------+--------+-------------
+     9 |    221 |     6407.90
+    10 |    300 |     8573.60
+    11 |    197 |     5783.00
+(3 rows)
+
+=== ex2_category_board.sql · step 5 · The rule error (on purpose)
+SELECT category, product, SUM(quantity) AS units
+FROM sales
+GROUP BY category;
+ERROR:  column "sales.product" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: SELECT category, product, SUM(quantity) AS units
+                         ^
+
+=== ex2_category_board.sql · step 6 · Fix 1 — aggregate the column
+SELECT category, COUNT(DISTINCT product) AS products, SUM(quantity) AS units
+FROM sales
+GROUP BY category
+ORDER BY category;
+category       | products | units 
+----------------------+----------+-------
+ Bakery               |        5 |   561
+ Crafts               |        5 |   514
+ Dairy and eggs       |        5 |   602
+ Drinks               |        5 |   524
+ Fruit and vegetables |        7 |   762
+ Pantry               |        8 |   857
+(6 rows)
+
+=== ex2_category_board.sql · step 7 · Fix 2 — group by two columns
+SELECT category, status, COUNT(*) AS lines
+FROM sales
+GROUP BY category, status
+ORDER BY category, status;
+category       |  status   | lines 
+----------------------+-----------+-------
+ Bakery               | cancelled |    12
+ Bakery               | delivered |   251
+ Bakery               | returned  |    10
+ Bakery               | shipped   |     3
+ Crafts               | cancelled |    11
+ Crafts               | delivered |   248
+ Crafts               | returned  |    11
+ Crafts               | shipped   |     6
+ Dairy and eggs       | cancelled |    11
+ Dairy and eggs       | delivered |   266
+ Dairy and eggs       | returned  |    15
+ Dairy and eggs       | shipped   |     7
+ Drinks               | cancelled |    15
+ Drinks               | delivered |   230
+ Drinks               | returned  |    11
+ Drinks               | shipped   |     9
+ Fruit and vegetables | cancelled |    14
+ Fruit and vegetables | delivered |   354
+ Fruit and vegetables | returned  |    17
+ Fruit and vegetables | shipped   |     4
+ Pantry               | cancelled |    16
+ Pantry               | delivered |   374
+ Pantry               | returned  |    22
+ Pantry               | shipped   |    20
+(24 rows)
+
+=== ex3_vouchers.sql · step 1 · FROM — how many rows enter the query
+SELECT COUNT(*) AS rows_after_from
+FROM sales;
+rows_after_from 
+-----------------
+            1937
+(1 row)
+
+=== ex3_vouchers.sql · step 2 · WHERE — keep the lines of delivered or shipped orders
+SELECT COUNT(*) AS rows_after_where
+FROM sales
+WHERE status IN ('delivered', 'shipped');
+rows_after_where 
+------------------
+             1772
+(1 row)
+
+=== ex3_vouchers.sql · step 3 · GROUP BY — one group per customer
+SELECT customer_name, COUNT(DISTINCT order_id) AS orders
+FROM sales
+WHERE status IN ('delivered', 'shipped')
+GROUP BY customer_name;
+customer_name   | orders 
+-------------------+--------
+ Adrián Gutiérrez  |      4
+ Adrián Muñoz      |      1
+ Adrián Núñez      |      1
+ Adrián Prieto     |      4
+ Adrián Ruiz       |      6
+ Aitana Gil        |      6
+ Aitana Muñoz      |      4
+ Aitana Ramos      |      2
+ Aitana Romero     |      7
+ Alba Alonso       |      1
+ Alba Fernández    |      2
+ Alba Medina       |      5
+ Alba Sánchez      |      3
+ Andrés Fernández  |      1
+ Beatriz García    |      9
+ Beatriz Hernández |      2
+ Beatriz Muñoz     |      4
+ Beatriz Ramírez   |      5
+ Beatriz Sanz      |      3
+ Beatriz Vázquez   |      4
+ Beatriz Álvarez   |      4
+ Claudia Pérez     |      5
+ Claudia Álvarez   |      7
+ Daniel Gutiérrez  |      3
+ Daniel Gómez      |      3
+ Daniel Rubio      |      6
+ Diego Navarro     |      2
+ Elena Vidal       |      8
+ Gonzalo Alonso    |      3
+ Gonzalo Cano      |      5
+ Gonzalo Pérez     |      8
+ Gonzalo Ramírez   |      2
+ Gonzalo Sánchez   |      1
+ Hugo Sánchez      |      1
+ Hugo Torres       |      4
+ Inés Alonso       |      4
+ Inés Castro       |      4
+ Inés García       |      7
+ Inés Gil          |      4
+ Inés Sánchez      |      5
+ Irene Gutiérrez   |      2
+ Irene López       |      1
+ Irene Marín       |      3
+ Iván Gil          |      2
+ Iván Jiménez      |      2
+ Iván Muñoz        |      3
+ Javier Molina     |      5
+ Jorge Alonso      |      7
+ Jorge Blanco      |      3
+ Jorge Gil         |      1
+ Jorge Gutiérrez   |      4
+ Jorge Lozano      |      3
+ Jorge Medina      |      9
+ Jorge Vázquez     |      4
+ Laura Cano        |      6
+ Laura Fernández   |      5
+ Laura Gómez       |      3
+ Laura Núñez       |      1
+ Laura Sanz        |      2
+ Laura Torres      |      4
+ Laura Vázquez     |      6
+ Leo Cano          |      3
+ Leo Gil           |      2
+ Leo Gutiérrez     |      3
+ Leo Jiménez       |      5
+ Lola Cano         |      1
+ Lola Cortés       |      3
+ Lola Moreno       |      4
+ Lola Muñoz        |      9
+ Lola Torres       |      2
+ Lola Álvarez      |      6
+ Lucía Cortés      |      2
+ Lucía Lozano      |      5
+ Lucía Martín      |      4
+ Lucía Moreno      |      9
+ Lucía Rubio       |      6
+ Lucía Sánchez     |      3
+ Lucía Álvarez     |      4
+ Manuel Cortés     |      1
+ Manuel Hernández  |      2
+ Manuel Jiménez    |      9
+ Manuel Vázquez    |      3
+ Marina Gil        |      9
+ Marina Prieto     |      2
+ Marina Pérez      |      7
+ Marina Rubio      |     10
+ Marina Sanz       |      2
+ Marina Sánchez    |      4
+ Marta Iglesias    |      3
+ Martina García    |      4
+ Martina Jiménez   |      6
+ Martina Lozano    |      6
+ Martina Prieto    |      3
+ Martina Sanz      |      1
+ Mateo Suárez      |      7
+ Noa Cortés        |      6
+ Noa Martín        |      8
+ Noa Ramos         |      8
+ Noa Ruiz          |      4
+ Nuria Campos      |      3
+ Olga Blanco       |      4
+ Olga García       |      9
+ Olga Gil          |      6
+ Olga Gutiérrez    |      4
+ Olga Jiménez      |      3
+ Olga Moreno       |      3
+ Olga Torres       |      3
+ Olga Álvarez      |      5
+ Pablo Serrano     |      6
+ Paula Fernández   |      3
+ Paula García      |      2
+ Paula Gil         |      4
+ Paula Martín      |      1
+ Raúl Medina       |      7
+ Raúl Moreno       |      1
+ Raúl Muñoz        |      5
+ Raúl Torres       |      5
+ Raúl Álvarez      |      1
+ Rocío Domínguez   |      7
+ Rocío Torres      |      7
+ Rubén Blanco      |      3
+ Rubén Gil         |      9
+ Rubén Jiménez     |      8
+ Samuel Cortés     |      4
+ Samuel Gil        |      2
+ Sara Gutiérrez    |      1
+ Sergio Alonso     |      2
+ Sergio Sánchez    |      3
+ Sofía Ortiz       |      6
+ Tomás Marín       |      4
+ Tomás Moreno      |      7
+ Tomás Ramírez     |      5
+ Tomás Ruiz        |      3
+ Tomás Sanz        |      4
+ Tomás Torres      |      7
+ Tomás Álvarez     |      3
+ Valeria Gil       |      8
+ Valeria Martín    |      3
+ Valeria Ramos     |      3
+ Valeria Sánchez   |      4
+ Valeria Vázquez   |      5
+ Víctor Cano       |     10
+ Víctor Díaz       |      2
+ Víctor Jiménez    |      4
+ Víctor Moreno     |     10
+ Víctor Sanz       |      2
+ Víctor Vázquez    |      3
+ Álvaro Gutiérrez  |      9
+ Álvaro Martín     |      3
+ Álvaro Prieto     |      2
+ Óscar Alonso      |      3
+ Óscar Domínguez   |      5
+ Óscar Hernández   |      3
+ Óscar Ramírez     |      4
+(154 rows)
+
+=== ex3_vouchers.sql · step 4 · HAVING — keep the customers with at least 10 orders
+SELECT customer_name, COUNT(DISTINCT order_id) AS orders
+FROM sales
+WHERE status IN ('delivered', 'shipped')
+GROUP BY customer_name
+HAVING COUNT(DISTINCT order_id) >= 10;
+customer_name | orders 
+---------------+--------
+ Marina Rubio  |     10
+ Víctor Cano   |     10
+ Víctor Moreno |     10
+(3 rows)
+
+=== ex3_vouchers.sql · step 5 · SELECT and ORDER BY — the final voucher list
+-- Customers with at least 10 delivered or shipped orders (voucher list)
+SELECT   customer_name,
+         COUNT(DISTINCT order_id) AS orders
+FROM     sales
+WHERE    status IN ('delivered', 'shipped')
+GROUP BY customer_name
+HAVING   COUNT(DISTINCT order_id) >= 10
+ORDER BY orders DESC, customer_name;
+customer_name | orders 
+---------------+--------
+ Marina Rubio  |     10
+ Víctor Cano   |     10
+ Víctor Moreno |     10
+(3 rows)
+
+=== ex3_vouchers.sql · step 6 · Error 1 (on purpose) — an aggregate in WHERE
+SELECT customer_name, COUNT(DISTINCT order_id) AS orders
+FROM sales
+WHERE COUNT(DISTINCT order_id) >= 10
+GROUP BY customer_name;
+ERROR:  aggregate functions are not allowed in WHERE
+LINE 3: WHERE COUNT(DISTINCT order_id) >= 10
+              ^
+
+=== ex3_vouchers.sql · step 7 · Error 2 (on purpose) — an alias in HAVING
+SELECT customer_name, COUNT(DISTINCT order_id) AS orders
+FROM sales
+WHERE status IN ('delivered', 'shipped')
+GROUP BY customer_name
+HAVING orders >= 10;
+ERROR:  column "orders" does not exist
+LINE 5: HAVING orders >= 10;
+               ^
+HINT:  Perhaps you meant to reference the column "sales.order_id".
+
+=== ex3_vouchers.sql · step 8 · Top 5 products by revenue
+SELECT product, SUM(unit_price * quantity) AS revenue
+FROM sales
+WHERE status IN ('delivered', 'shipped')
+GROUP BY product
+ORDER BY revenue DESC, product
+LIMIT 5;
+product        | revenue 
+-----------------------+---------
+ Esparto basket        | 1683.50
+ Ceramic bowl          | 1148.00
+ Olive oil 1 L         | 1127.00
+ Manchego cheese 250 g |  945.00
+ Almond cake           |  940.50
+(5 rows)
+
+=== ex4_one_page_report.py (python3, duckdb)
+=== 1. DuckDB v2.0.1 connected
+=== 2. sales: 1937 rows loaded
+=== 3. Definitions: revenue = SUM(unit_price * quantity) WHERE status IN ('delivered', 'shipped') | order = one order_id | basket = revenue / orders
+=== 4. Headline: orders 655 | customers 154 | units 3486 | revenue 19006.00 | avg basket 29.02
+=== 5. Per month: [(9, 201, 5908.5), (10, 272, 7716.0), (11, 182, 5381.5)]
+=== 6. Per category: [('Crafts', 217, 4867.5), ('Pantry', 316, 4202.1), ('Dairy and eggs', 238, 2631.0), ('Bakery', 224, 2597.6), ('Drinks', 209, 2590.6), ('Fruit and vegetables', 286, 2117.2)]
+=== 7. Top 5: [('Esparto basket', 91, 1683.5), ('Ceramic bowl', 82, 1148.0), ('Olive oil 1 L', 115, 1127.0), ('Manchego cheese 250 g', 126, 945.0), ('Almond cake', 99, 940.5)]
+=== 8. Checks: months 19006.0 = categories 19006.0 = headline 19006.0 OK | orders per category 1490 > 655 (overlap expected)
+=== 9. Chart saved: class06_report_chart.png
+

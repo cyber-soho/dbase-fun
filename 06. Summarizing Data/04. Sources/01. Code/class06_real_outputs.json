@@ -1,0 +1,2969 @@
+{
+ "l1_count3": {
+  "sql": "SELECT COUNT(*) AS lines, COUNT(quantity) AS lines_with_quantity, COUNT(DISTINCT order_id) AS orders, COUNT(DISTINCT customer_email) AS customers FROM sales;",
+  "psql": "lines | lines_with_quantity | orders | customers \n-------+---------------------+--------+-----------\n  1937 |                1927 |    718 |       154\n(1 row)",
+  "cols": [
+   "lines",
+   "lines_with_quantity",
+   "orders",
+   "customers"
+  ],
+  "rows": [
+   [
+    1937,
+    1927,
+    718,
+    154
+   ]
+  ],
+  "duck_rows": [
+   [
+    1937,
+    1927,
+    718,
+    154
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_sum_avg": {
+  "sql": "SELECT SUM(quantity) AS units, SUM(unit_price * quantity) AS sales_value, ROUND(AVG(unit_price), 2) AS avg_unit_price FROM sales;",
+  "psql": "units | sales_value | avg_unit_price \n-------+-------------+----------------\n  3820 |    20764.50 |           5.52\n(1 row)",
+  "cols": [
+   "units",
+   "sales_value",
+   "avg_unit_price"
+  ],
+  "rows": [
+   [
+    3820,
+    20764.5,
+    5.52
+   ]
+  ],
+  "duck_rows": [
+   [
+    3820,
+    20764.5,
+    5.52
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_min_max": {
+  "sql": "SELECT MIN(unit_price) AS cheapest, MAX(unit_price) AS dearest, MIN(order_date) AS first_day, MAX(order_date) AS last_day, MIN(product) AS first_product_a_to_z FROM sales;",
+  "psql": "cheapest | dearest | first_day  |  last_day  | first_product_a_to_z \n----------+---------+------------+------------+----------------------\n     1.20 |   18.50 | 2026-09-01 | 2026-11-21 | Almond cake\n(1 row)",
+  "cols": [
+   "cheapest",
+   "dearest",
+   "first_day",
+   "last_day",
+   "first_product_a_to_z"
+  ],
+  "rows": [
+   [
+    1.2,
+    18.5,
+    "2026-09-01",
+    "2026-11-21",
+    "Almond cake"
+   ]
+  ],
+  "duck_rows": [
+   [
+    1.2,
+    18.5,
+    "2026-09-01",
+    "2026-11-21",
+    "Almond cake"
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_null": {
+  "sql": "SELECT COUNT(*) AS all_lines, COUNT(quantity) AS known_quantities, SUM(quantity) AS units, ROUND(AVG(quantity), 2) AS avg_quantity, ROUND(SUM(quantity) * 1.0 / COUNT(*), 2) AS units_per_line_all FROM sales;",
+  "psql": "all_lines | known_quantities | units | avg_quantity | units_per_line_all \n-----------+------------------+-------+--------------+--------------------\n      1937 |             1927 |  3820 |         1.98 |               1.97\n(1 row)",
+  "cols": [
+   "all_lines",
+   "known_quantities",
+   "units",
+   "avg_quantity",
+   "units_per_line_all"
+  ],
+  "rows": [
+   [
+    1937,
+    1927,
+    3820,
+    1.98,
+    1.97
+   ]
+  ],
+  "duck_rows": [
+   [
+    1937,
+    1927,
+    3820,
+    1.98,
+    1.97
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_null_lines": {
+  "sql": "SELECT order_id, product, unit_price, quantity, status FROM sales WHERE quantity IS NULL ORDER BY order_id;",
+  "psql": "order_id  |          product          | unit_price | quantity |  status   \n-----------+---------------------------+------------+----------+-----------\n M505-0362 | Manchego cheese 250 g     |       7.50 |          | delivered\n M505-0401 | Free-range eggs 12 units  |       4.10 |          | delivered\n M505-0434 | Goat cheese 200 g         |       5.90 |          | delivered\n M505-0460 | Linen tea towel           |       8.00 |          | delivered\n M505-0587 | Olive-oil tortas, 6 units |       3.50 |          | delivered\n M505-0688 | Lentils 1 kg              |       2.70 |          | delivered\n M505-0727 | Honey 500 g               |       6.90 |          | cancelled\n M505-0914 | Wooden spoon              |       5.50 |          | delivered\n M505-1024 | Goat cheese 200 g         |       5.90 |          | shipped\n M505-1045 | Almonds 200 g             |       5.40 |          | shipped\n(10 rows)",
+  "cols": [
+   "order_id",
+   "product",
+   "unit_price",
+   "quantity",
+   "status"
+  ],
+  "rows": [
+   [
+    "M505-0362",
+    "Manchego cheese 250 g",
+    7.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0401",
+    "Free-range eggs 12 units",
+    4.1,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0434",
+    "Goat cheese 200 g",
+    5.9,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0460",
+    "Linen tea towel",
+    8.0,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0587",
+    "Olive-oil tortas, 6 units",
+    3.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0688",
+    "Lentils 1 kg",
+    2.7,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0727",
+    "Honey 500 g",
+    6.9,
+    null,
+    "cancelled"
+   ],
+   [
+    "M505-0914",
+    "Wooden spoon",
+    5.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-1024",
+    "Goat cheese 200 g",
+    5.9,
+    null,
+    "shipped"
+   ],
+   [
+    "M505-1045",
+    "Almonds 200 g",
+    5.4,
+    null,
+    "shipped"
+   ]
+  ],
+  "duck_rows": [
+   [
+    "M505-0362",
+    "Manchego cheese 250 g",
+    7.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0401",
+    "Free-range eggs 12 units",
+    4.1,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0434",
+    "Goat cheese 200 g",
+    5.9,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0460",
+    "Linen tea towel",
+    8.0,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0587",
+    "Olive-oil tortas, 6 units",
+    3.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0688",
+    "Lentils 1 kg",
+    2.7,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-0727",
+    "Honey 500 g",
+    6.9,
+    null,
+    "cancelled"
+   ],
+   [
+    "M505-0914",
+    "Wooden spoon",
+    5.5,
+    null,
+    "delivered"
+   ],
+   [
+    "M505-1024",
+    "Goat cheese 200 g",
+    5.9,
+    null,
+    "shipped"
+   ],
+   [
+    "M505-1045",
+    "Almonds 200 g",
+    5.4,
+    null,
+    "shipped"
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_empty_set": {
+  "sql": "SELECT COUNT(*) AS lines, SUM(quantity) AS units, MAX(unit_price) AS dearest FROM sales WHERE order_date = DATE '2026-12-25';",
+  "psql": "lines | units | dearest \n-------+-------+---------\n     0 |       |        \n(1 row)",
+  "cols": [
+   "lines",
+   "units",
+   "dearest"
+  ],
+  "rows": [
+   [
+    0,
+    null,
+    null
+   ]
+  ],
+  "duck_rows": [
+   [
+    0,
+    null,
+    null
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_basket": {
+  "sql": "SELECT SUM(unit_price * quantity) AS sales_value, COUNT(DISTINCT order_id) AS orders, ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket FROM sales;",
+  "psql": "sales_value | orders | avg_basket \n-------------+--------+------------\n    20764.50 |    718 |      28.92\n(1 row)",
+  "cols": [
+   "sales_value",
+   "orders",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    20764.5,
+    718,
+    28.92
+   ]
+  ],
+  "duck_rows": [
+   [
+    20764.5,
+    718,
+    28.92
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_biggest_line": {
+  "sql": "SELECT MAX(unit_price * quantity) AS biggest_line FROM sales;",
+  "psql": "biggest_line \n--------------\n        92.50\n(1 row)",
+  "cols": [
+   "biggest_line"
+  ],
+  "rows": [
+   [
+    92.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    92.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_biggest_line_which": {
+  "sql": "SELECT order_id, product, unit_price, quantity, unit_price * quantity AS line_value FROM sales WHERE unit_price * quantity = 92.50;",
+  "psql": "order_id  |    product     | unit_price | quantity | line_value \n-----------+----------------+------------+----------+------------\n M505-0588 | Esparto basket |      18.50 |        5 |      92.50\n(1 row)",
+  "cols": [
+   "order_id",
+   "product",
+   "unit_price",
+   "quantity",
+   "line_value"
+  ],
+  "rows": [
+   [
+    "M505-0588",
+    "Esparto basket",
+    18.5,
+    5,
+    92.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    "M505-0588",
+    "Esparto basket",
+    18.5,
+    5,
+    92.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "l1_cheap_dear_which": {
+  "sql": "SELECT DISTINCT product, unit_price FROM sales WHERE unit_price IN (1.20, 18.50) ORDER BY unit_price;",
+  "psql": "product     | unit_price \n----------------+------------\n Lettuce        |       1.20\n Esparto basket |      18.50\n(2 rows)",
+  "cols": [
+   "product",
+   "unit_price"
+  ],
+  "rows": [
+   [
+    "Lettuce",
+    1.2
+   ],
+   [
+    "Esparto basket",
+    18.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Lettuce",
+    1.2
+   ],
+   [
+    "Esparto basket",
+    18.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_rows": {
+  "sql": "SELECT order_id, product, unit_price, quantity FROM sales WHERE order_date = DATE '2026-11-21' ORDER BY order_id, product;",
+  "psql": "order_id  |        product        | unit_price | quantity \n-----------+-----------------------+------------+----------\n M505-1041 | Olive oil 1 L         |       9.80 |        2\n M505-1041 | Sourdough loaf        |       4.20 |        1\n M505-1042 | Manchego cheese 250 g |       7.50 |        1\n M505-1043 | Honey 500 g           |       6.90 |        1\n M505-1044 | Oranges 2 kg          |       3.60 |        3\n M505-1045 | Almonds 200 g         |       5.40 |         \n M505-1046 | Olive oil 1 L         |       9.80 |        1\n M505-1047 | Honey 500 g           |       6.90 |        1\n M505-1047 | Sourdough loaf        |       4.20 |        2\n(9 rows)",
+  "cols": [
+   "order_id",
+   "product",
+   "unit_price",
+   "quantity"
+  ],
+  "rows": [
+   [
+    "M505-1041",
+    "Olive oil 1 L",
+    9.8,
+    2
+   ],
+   [
+    "M505-1041",
+    "Sourdough loaf",
+    4.2,
+    1
+   ],
+   [
+    "M505-1042",
+    "Manchego cheese 250 g",
+    7.5,
+    1
+   ],
+   [
+    "M505-1043",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "M505-1044",
+    "Oranges 2 kg",
+    3.6,
+    3
+   ],
+   [
+    "M505-1045",
+    "Almonds 200 g",
+    5.4,
+    null
+   ],
+   [
+    "M505-1046",
+    "Olive oil 1 L",
+    9.8,
+    1
+   ],
+   [
+    "M505-1047",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "M505-1047",
+    "Sourdough loaf",
+    4.2,
+    2
+   ]
+  ],
+  "duck_rows": [
+   [
+    "M505-1041",
+    "Olive oil 1 L",
+    9.8,
+    2
+   ],
+   [
+    "M505-1041",
+    "Sourdough loaf",
+    4.2,
+    1
+   ],
+   [
+    "M505-1042",
+    "Manchego cheese 250 g",
+    7.5,
+    1
+   ],
+   [
+    "M505-1043",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "M505-1044",
+    "Oranges 2 kg",
+    3.6,
+    3
+   ],
+   [
+    "M505-1045",
+    "Almonds 200 g",
+    5.4,
+    null
+   ],
+   [
+    "M505-1046",
+    "Olive oil 1 L",
+    9.8,
+    1
+   ],
+   [
+    "M505-1047",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "M505-1047",
+    "Sourdough loaf",
+    4.2,
+    2
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_count": {
+  "sql": "SELECT COUNT(*) AS lines FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "lines \n-------\n     9\n(1 row)",
+  "cols": [
+   "lines"
+  ],
+  "rows": [
+   [
+    9
+   ]
+  ],
+  "duck_rows": [
+   [
+    9
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_countq": {
+  "sql": "SELECT COUNT(quantity) AS lines_with_quantity FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "lines_with_quantity \n---------------------\n                   8\n(1 row)",
+  "cols": [
+   "lines_with_quantity"
+  ],
+  "rows": [
+   [
+    8
+   ]
+  ],
+  "duck_rows": [
+   [
+    8
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_orders": {
+  "sql": "SELECT COUNT(DISTINCT order_id) AS orders FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "orders \n--------\n      7\n(1 row)",
+  "cols": [
+   "orders"
+  ],
+  "rows": [
+   [
+    7
+   ]
+  ],
+  "duck_rows": [
+   [
+    7
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_units": {
+  "sql": "SELECT SUM(quantity) AS units FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "units \n-------\n    12\n(1 row)",
+  "cols": [
+   "units"
+  ],
+  "rows": [
+   [
+    12
+   ]
+  ],
+  "duck_rows": [
+   [
+    12
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_value": {
+  "sql": "SELECT SUM(unit_price * quantity) AS sales_value FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "sales_value \n-------------\n       74.10\n(1 row)",
+  "cols": [
+   "sales_value"
+  ],
+  "rows": [
+   [
+    74.1
+   ]
+  ],
+  "duck_rows": [
+   [
+    74.1
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_avg": {
+  "sql": "SELECT ROUND(AVG(quantity), 2) AS avg_quantity FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "avg_quantity \n--------------\n         1.50\n(1 row)",
+  "cols": [
+   "avg_quantity"
+  ],
+  "rows": [
+   [
+    1.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    1.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_sat_minmax": {
+  "sql": "SELECT MIN(unit_price) AS cheapest, MAX(unit_price) AS dearest FROM sales WHERE order_date = DATE '2026-11-21';",
+  "psql": "cheapest | dearest \n----------+---------\n     3.60 |    9.80\n(1 row)",
+  "cols": [
+   "cheapest",
+   "dearest"
+  ],
+  "rows": [
+   [
+    3.6,
+    9.8
+   ]
+  ],
+  "duck_rows": [
+   [
+    3.6,
+    9.8
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_week5": {
+  "sql": "SELECT COUNT(DISTINCT order_id) AS orders, COUNT(DISTINCT customer_email) AS customers, SUM(quantity) AS units,\n       SUM(unit_price * quantity) AS sales_value, ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket\nFROM sales WHERE order_date BETWEEN DATE '2026-11-16' AND DATE '2026-11-22';",
+  "psql": "orders | customers | units | sales_value | avg_basket \n--------+-----------+-------+-------------+------------\n     45 |        40 |   222 |     1214.70 |      26.99\n(1 row)",
+  "cols": [
+   "orders",
+   "customers",
+   "units",
+   "sales_value",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    45,
+    40,
+    222,
+    1214.7,
+    26.99
+   ]
+  ],
+  "duck_rows": [
+   [
+    45,
+    40,
+    222,
+    1214.7,
+    26.99
+   ]
+  ],
+  "duck_same": true
+ },
+ "e1_all5": {
+  "sql": "SELECT COUNT(DISTINCT order_id) AS orders, COUNT(DISTINCT customer_email) AS customers, SUM(quantity) AS units,\n       SUM(unit_price * quantity) AS sales_value, ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket\nFROM sales;",
+  "psql": "orders | customers | units | sales_value | avg_basket \n--------+-----------+-------+-------------+------------\n    718 |       154 |  3820 |    20764.50 |      28.92\n(1 row)",
+  "cols": [
+   "orders",
+   "customers",
+   "units",
+   "sales_value",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    718,
+    154,
+    3820,
+    20764.5,
+    28.92
+   ]
+  ],
+  "duck_rows": [
+   [
+    718,
+    154,
+    3820,
+    20764.5,
+    28.92
+   ]
+  ],
+  "duck_same": true
+ },
+ "l2_cat": {
+  "sql": "SELECT category, COUNT(*) AS lines, SUM(quantity) AS units, SUM(unit_price * quantity) AS sales_value FROM sales GROUP BY category ORDER BY sales_value DESC;",
+  "psql": "category       | lines | units | sales_value \n----------------------+-------+-------+-------------\n Crafts               |   276 |   514 |     5247.00\n Pantry               |   432 |   857 |     4546.40\n Bakery               |   276 |   561 |     2948.30\n Dairy and eggs       |   299 |   602 |     2871.20\n Drinks               |   265 |   524 |     2795.90\n Fruit and vegetables |   389 |   762 |     2355.70\n(6 rows)",
+  "cols": [
+   "category",
+   "lines",
+   "units",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    "Crafts",
+    276,
+    514,
+    5247.0
+   ],
+   [
+    "Pantry",
+    432,
+    857,
+    4546.4
+   ],
+   [
+    "Bakery",
+    276,
+    561,
+    2948.3
+   ],
+   [
+    "Dairy and eggs",
+    299,
+    602,
+    2871.2
+   ],
+   [
+    "Drinks",
+    265,
+    524,
+    2795.9
+   ],
+   [
+    "Fruit and vegetables",
+    389,
+    762,
+    2355.7
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Crafts",
+    276,
+    514,
+    5247.0
+   ],
+   [
+    "Pantry",
+    432,
+    857,
+    4546.4
+   ],
+   [
+    "Bakery",
+    276,
+    561,
+    2948.3
+   ],
+   [
+    "Dairy and eggs",
+    299,
+    602,
+    2871.2
+   ],
+   [
+    "Drinks",
+    265,
+    524,
+    2795.9
+   ],
+   [
+    "Fruit and vegetables",
+    389,
+    762,
+    2355.7
+   ]
+  ],
+  "duck_same": true
+ },
+ "l2_two_cols": {
+  "sql": "SELECT status, payment_method, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY status, payment_method ORDER BY status, payment_method;",
+  "psql": "status   |  payment_method  | orders \n-----------+------------------+--------\n cancelled | Bizum            |     10\n cancelled | card             |     17\n cancelled | cash on delivery |      4\n cancelled | transfer         |      2\n delivered | Bizum            |    173\n delivered | card             |    350\n delivered | cash on delivery |     60\n delivered | transfer         |     51\n returned  | Bizum            |      9\n returned  | card             |     14\n returned  | cash on delivery |      2\n returned  | transfer         |      5\n shipped   | Bizum            |      8\n shipped   | card             |      8\n shipped   | cash on delivery |      3\n shipped   | transfer         |      2\n(16 rows)",
+  "cols": [
+   "status",
+   "payment_method",
+   "orders"
+  ],
+  "rows": [
+   [
+    "cancelled",
+    "Bizum",
+    10
+   ],
+   [
+    "cancelled",
+    "card",
+    17
+   ],
+   [
+    "cancelled",
+    "cash on delivery",
+    4
+   ],
+   [
+    "cancelled",
+    "transfer",
+    2
+   ],
+   [
+    "delivered",
+    "Bizum",
+    173
+   ],
+   [
+    "delivered",
+    "card",
+    350
+   ],
+   [
+    "delivered",
+    "cash on delivery",
+    60
+   ],
+   [
+    "delivered",
+    "transfer",
+    51
+   ],
+   [
+    "returned",
+    "Bizum",
+    9
+   ],
+   [
+    "returned",
+    "card",
+    14
+   ],
+   [
+    "returned",
+    "cash on delivery",
+    2
+   ],
+   [
+    "returned",
+    "transfer",
+    5
+   ],
+   [
+    "shipped",
+    "Bizum",
+    8
+   ],
+   [
+    "shipped",
+    "card",
+    8
+   ],
+   [
+    "shipped",
+    "cash on delivery",
+    3
+   ],
+   [
+    "shipped",
+    "transfer",
+    2
+   ]
+  ],
+  "duck_rows": [
+   [
+    "cancelled",
+    "Bizum",
+    10
+   ],
+   [
+    "cancelled",
+    "card",
+    17
+   ],
+   [
+    "cancelled",
+    "cash on delivery",
+    4
+   ],
+   [
+    "cancelled",
+    "transfer",
+    2
+   ],
+   [
+    "delivered",
+    "Bizum",
+    173
+   ],
+   [
+    "delivered",
+    "card",
+    350
+   ],
+   [
+    "delivered",
+    "cash on delivery",
+    60
+   ],
+   [
+    "delivered",
+    "transfer",
+    51
+   ],
+   [
+    "returned",
+    "Bizum",
+    9
+   ],
+   [
+    "returned",
+    "card",
+    14
+   ],
+   [
+    "returned",
+    "cash on delivery",
+    2
+   ],
+   [
+    "returned",
+    "transfer",
+    5
+   ],
+   [
+    "shipped",
+    "Bizum",
+    8
+   ],
+   [
+    "shipped",
+    "card",
+    8
+   ],
+   [
+    "shipped",
+    "cash on delivery",
+    3
+   ],
+   [
+    "shipped",
+    "transfer",
+    2
+   ]
+  ],
+  "duck_same": true
+ },
+ "l2_rule_error": {
+  "sql": "SELECT category, product, SUM(quantity) AS units FROM sales GROUP BY category;",
+  "psql": "ERROR:  column \"sales.product\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT category, product, SUM(quantity) AS units FROM sales ...\n                         ^",
+  "error": "column \"sales.product\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT category, product, SUM(quantity) AS units FROM sales ...\n                         ^",
+  "duck_error": "Binder Error: column \"product\" must appear in the GROUP BY clause or must be part of an aggregate function."
+ },
+ "l2_month": {
+  "sql": "SELECT EXTRACT(MONTH FROM order_date) AS month, COUNT(DISTINCT order_id) AS orders, SUM(unit_price * quantity) AS sales_value FROM sales GROUP BY EXTRACT(MONTH FROM order_date) ORDER BY month;",
+  "psql": "month | orders | sales_value \n-------+--------+-------------\n     9 |    221 |     6407.90\n    10 |    300 |     8573.60\n    11 |    197 |     5783.00\n(3 rows)",
+  "cols": [
+   "month",
+   "orders",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    9.0,
+    221,
+    6407.9
+   ],
+   [
+    10.0,
+    300,
+    8573.6
+   ],
+   [
+    11.0,
+    197,
+    5783.0
+   ]
+  ],
+  "duck_rows": [
+   [
+    9,
+    221,
+    6407.9
+   ],
+   [
+    10,
+    300,
+    8573.6
+   ],
+   [
+    11,
+    197,
+    5783.0
+   ]
+  ],
+  "duck_same": false
+ },
+ "l2_year_month": {
+  "sql": "SELECT EXTRACT(YEAR FROM order_date) AS year, EXTRACT(MONTH FROM order_date) AS month, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date) ORDER BY year, month;",
+  "psql": "year | month | orders \n------+-------+--------\n 2026 |     9 |    221\n 2026 |    10 |    300\n 2026 |    11 |    197\n(3 rows)",
+  "cols": [
+   "year",
+   "month",
+   "orders"
+  ],
+  "rows": [
+   [
+    2026.0,
+    9.0,
+    221
+   ],
+   [
+    2026.0,
+    10.0,
+    300
+   ],
+   [
+    2026.0,
+    11.0,
+    197
+   ]
+  ],
+  "duck_rows": [
+   [
+    2026,
+    9,
+    221
+   ],
+   [
+    2026,
+    10,
+    300
+   ],
+   [
+    2026,
+    11,
+    197
+   ]
+  ],
+  "duck_same": false
+ },
+ "l2_cust_orders": {
+  "sql": "SELECT customer_name, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY customer_name ORDER BY orders DESC, customer_name LIMIT 5;",
+  "psql": "customer_name | orders \n---------------+--------\n Lucía Moreno  |     11\n Marina Gil    |     11\n Marina Rubio  |     11\n Víctor Cano   |     11\n Aitana Romero |     10\n(5 rows)",
+  "cols": [
+   "customer_name",
+   "orders"
+  ],
+  "rows": [
+   [
+    "Lucía Moreno",
+    11
+   ],
+   [
+    "Marina Gil",
+    11
+   ],
+   [
+    "Marina Rubio",
+    11
+   ],
+   [
+    "Víctor Cano",
+    11
+   ],
+   [
+    "Aitana Romero",
+    10
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Lucía Moreno",
+    11
+   ],
+   [
+    "Marina Gil",
+    11
+   ],
+   [
+    "Marina Rubio",
+    11
+   ],
+   [
+    "Víctor Cano",
+    11
+   ],
+   [
+    "Aitana Romero",
+    10
+   ]
+  ],
+  "duck_same": true
+ },
+ "l2_cust_groups": {
+  "sql": "SELECT COUNT(DISTINCT customer_name) AS customers FROM sales;",
+  "psql": "customers \n-----------\n       154\n(1 row)",
+  "cols": [
+   "customers"
+  ],
+  "rows": [
+   [
+    154
+   ]
+  ],
+  "duck_rows": [
+   [
+    154
+   ]
+  ],
+  "duck_same": true
+ },
+ "l2_city": {
+  "sql": "SELECT city, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY city ORDER BY orders DESC;",
+  "psql": "city        | orders \n--------------------+--------\n Madrid             |    370\n Alcobendas         |     86\n Getafe             |     65\n Leganés            |     48\n Alcalá de Henares  |     45\n Las Rozas          |     44\n Pozuelo de Alarcón |     34\n Móstoles           |     26\n(8 rows)",
+  "cols": [
+   "city",
+   "orders"
+  ],
+  "rows": [
+   [
+    "Madrid",
+    370
+   ],
+   [
+    "Alcobendas",
+    86
+   ],
+   [
+    "Getafe",
+    65
+   ],
+   [
+    "Leganés",
+    48
+   ],
+   [
+    "Alcalá de Henares",
+    45
+   ],
+   [
+    "Las Rozas",
+    44
+   ],
+   [
+    "Pozuelo de Alarcón",
+    34
+   ],
+   [
+    "Móstoles",
+    26
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Madrid",
+    370
+   ],
+   [
+    "Alcobendas",
+    86
+   ],
+   [
+    "Getafe",
+    65
+   ],
+   [
+    "Leganés",
+    48
+   ],
+   [
+    "Alcalá de Henares",
+    45
+   ],
+   [
+    "Las Rozas",
+    44
+   ],
+   [
+    "Pozuelo de Alarcón",
+    34
+   ],
+   [
+    "Móstoles",
+    26
+   ]
+  ],
+  "duck_same": true
+ },
+ "e2_sat_sorted": {
+  "sql": "SELECT category, product, unit_price, quantity FROM sales WHERE order_date = DATE '2026-11-21' ORDER BY category, product;",
+  "psql": "category       |        product        | unit_price | quantity \n----------------------+-----------------------+------------+----------\n Bakery               | Sourdough loaf        |       4.20 |        2\n Bakery               | Sourdough loaf        |       4.20 |        1\n Dairy and eggs       | Manchego cheese 250 g |       7.50 |        1\n Fruit and vegetables | Oranges 2 kg          |       3.60 |        3\n Pantry               | Almonds 200 g         |       5.40 |         \n Pantry               | Honey 500 g           |       6.90 |        1\n Pantry               | Honey 500 g           |       6.90 |        1\n Pantry               | Olive oil 1 L         |       9.80 |        2\n Pantry               | Olive oil 1 L         |       9.80 |        1\n(9 rows)",
+  "cols": [
+   "category",
+   "product",
+   "unit_price",
+   "quantity"
+  ],
+  "rows": [
+   [
+    "Bakery",
+    "Sourdough loaf",
+    4.2,
+    2
+   ],
+   [
+    "Bakery",
+    "Sourdough loaf",
+    4.2,
+    1
+   ],
+   [
+    "Dairy and eggs",
+    "Manchego cheese 250 g",
+    7.5,
+    1
+   ],
+   [
+    "Fruit and vegetables",
+    "Oranges 2 kg",
+    3.6,
+    3
+   ],
+   [
+    "Pantry",
+    "Almonds 200 g",
+    5.4,
+    null
+   ],
+   [
+    "Pantry",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "Pantry",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "Pantry",
+    "Olive oil 1 L",
+    9.8,
+    2
+   ],
+   [
+    "Pantry",
+    "Olive oil 1 L",
+    9.8,
+    1
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Bakery",
+    "Sourdough loaf",
+    4.2,
+    1
+   ],
+   [
+    "Bakery",
+    "Sourdough loaf",
+    4.2,
+    2
+   ],
+   [
+    "Dairy and eggs",
+    "Manchego cheese 250 g",
+    7.5,
+    1
+   ],
+   [
+    "Fruit and vegetables",
+    "Oranges 2 kg",
+    3.6,
+    3
+   ],
+   [
+    "Pantry",
+    "Almonds 200 g",
+    5.4,
+    null
+   ],
+   [
+    "Pantry",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "Pantry",
+    "Honey 500 g",
+    6.9,
+    1
+   ],
+   [
+    "Pantry",
+    "Olive oil 1 L",
+    9.8,
+    2
+   ],
+   [
+    "Pantry",
+    "Olive oil 1 L",
+    9.8,
+    1
+   ]
+  ],
+  "duck_same": false
+ },
+ "e2_sat_groups": {
+  "sql": "SELECT category, COUNT(*) AS lines, SUM(quantity) AS units, SUM(unit_price * quantity) AS sales_value FROM sales WHERE order_date = DATE '2026-11-21' GROUP BY category ORDER BY category;",
+  "psql": "category       | lines | units | sales_value \n----------------------+-------+-------+-------------\n Bakery               |     2 |     3 |       12.60\n Dairy and eggs       |     1 |     1 |        7.50\n Fruit and vegetables |     1 |     3 |       10.80\n Pantry               |     5 |     5 |       43.20\n(4 rows)",
+  "cols": [
+   "category",
+   "lines",
+   "units",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    "Bakery",
+    2,
+    3,
+    12.6
+   ],
+   [
+    "Dairy and eggs",
+    1,
+    1,
+    7.5
+   ],
+   [
+    "Fruit and vegetables",
+    1,
+    3,
+    10.8
+   ],
+   [
+    "Pantry",
+    5,
+    5,
+    43.2
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Bakery",
+    2,
+    3,
+    12.6
+   ],
+   [
+    "Dairy and eggs",
+    1,
+    1,
+    7.5
+   ],
+   [
+    "Fruit and vegetables",
+    1,
+    3,
+    10.8
+   ],
+   [
+    "Pantry",
+    5,
+    5,
+    43.2
+   ]
+  ],
+  "duck_same": true
+ },
+ "e2_cat_all": {
+  "sql": "SELECT category, SUM(unit_price * quantity) AS sales_value FROM sales GROUP BY category ORDER BY sales_value DESC;",
+  "psql": "category       | sales_value \n----------------------+-------------\n Crafts               |     5247.00\n Pantry               |     4546.40\n Bakery               |     2948.30\n Dairy and eggs       |     2871.20\n Drinks               |     2795.90\n Fruit and vegetables |     2355.70\n(6 rows)",
+  "cols": [
+   "category",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    "Crafts",
+    5247.0
+   ],
+   [
+    "Pantry",
+    4546.4
+   ],
+   [
+    "Bakery",
+    2948.3
+   ],
+   [
+    "Dairy and eggs",
+    2871.2
+   ],
+   [
+    "Drinks",
+    2795.9
+   ],
+   [
+    "Fruit and vegetables",
+    2355.7
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Crafts",
+    5247.0
+   ],
+   [
+    "Pantry",
+    4546.4
+   ],
+   [
+    "Bakery",
+    2948.3
+   ],
+   [
+    "Dairy and eggs",
+    2871.2
+   ],
+   [
+    "Drinks",
+    2795.9
+   ],
+   [
+    "Fruit and vegetables",
+    2355.7
+   ]
+  ],
+  "duck_same": true
+ },
+ "e2_month_all": {
+  "sql": "SELECT EXTRACT(MONTH FROM order_date) AS month, COUNT(DISTINCT order_id) AS orders, SUM(unit_price * quantity) AS sales_value FROM sales GROUP BY EXTRACT(MONTH FROM order_date) ORDER BY month;",
+  "psql": "month | orders | sales_value \n-------+--------+-------------\n     9 |    221 |     6407.90\n    10 |    300 |     8573.60\n    11 |    197 |     5783.00\n(3 rows)",
+  "cols": [
+   "month",
+   "orders",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    9.0,
+    221,
+    6407.9
+   ],
+   [
+    10.0,
+    300,
+    8573.6
+   ],
+   [
+    11.0,
+    197,
+    5783.0
+   ]
+  ],
+  "duck_rows": [
+   [
+    9,
+    221,
+    6407.9
+   ],
+   [
+    10,
+    300,
+    8573.6
+   ],
+   [
+    11,
+    197,
+    5783.0
+   ]
+  ],
+  "duck_same": false
+ },
+ "e2_cat_status": {
+  "sql": "SELECT category, status, COUNT(*) AS lines FROM sales GROUP BY category, status ORDER BY category, status;",
+  "psql": "category       |  status   | lines \n----------------------+-----------+-------\n Bakery               | cancelled |    12\n Bakery               | delivered |   251\n Bakery               | returned  |    10\n Bakery               | shipped   |     3\n Crafts               | cancelled |    11\n Crafts               | delivered |   248\n Crafts               | returned  |    11\n Crafts               | shipped   |     6\n Dairy and eggs       | cancelled |    11\n Dairy and eggs       | delivered |   266\n Dairy and eggs       | returned  |    15\n Dairy and eggs       | shipped   |     7\n Drinks               | cancelled |    15\n Drinks               | delivered |   230\n Drinks               | returned  |    11\n Drinks               | shipped   |     9\n Fruit and vegetables | cancelled |    14\n Fruit and vegetables | delivered |   354\n Fruit and vegetables | returned  |    17\n Fruit and vegetables | shipped   |     4\n Pantry               | cancelled |    16\n Pantry               | delivered |   374\n Pantry               | returned  |    22\n Pantry               | shipped   |    20\n(24 rows)",
+  "cols": [
+   "category",
+   "status",
+   "lines"
+  ],
+  "rows": [
+   [
+    "Bakery",
+    "cancelled",
+    12
+   ],
+   [
+    "Bakery",
+    "delivered",
+    251
+   ],
+   [
+    "Bakery",
+    "returned",
+    10
+   ],
+   [
+    "Bakery",
+    "shipped",
+    3
+   ],
+   [
+    "Crafts",
+    "cancelled",
+    11
+   ],
+   [
+    "Crafts",
+    "delivered",
+    248
+   ],
+   [
+    "Crafts",
+    "returned",
+    11
+   ],
+   [
+    "Crafts",
+    "shipped",
+    6
+   ],
+   [
+    "Dairy and eggs",
+    "cancelled",
+    11
+   ],
+   [
+    "Dairy and eggs",
+    "delivered",
+    266
+   ],
+   [
+    "Dairy and eggs",
+    "returned",
+    15
+   ],
+   [
+    "Dairy and eggs",
+    "shipped",
+    7
+   ],
+   [
+    "Drinks",
+    "cancelled",
+    15
+   ],
+   [
+    "Drinks",
+    "delivered",
+    230
+   ],
+   [
+    "Drinks",
+    "returned",
+    11
+   ],
+   [
+    "Drinks",
+    "shipped",
+    9
+   ],
+   [
+    "Fruit and vegetables",
+    "cancelled",
+    14
+   ],
+   [
+    "Fruit and vegetables",
+    "delivered",
+    354
+   ],
+   [
+    "Fruit and vegetables",
+    "returned",
+    17
+   ],
+   [
+    "Fruit and vegetables",
+    "shipped",
+    4
+   ],
+   [
+    "Pantry",
+    "cancelled",
+    16
+   ],
+   [
+    "Pantry",
+    "delivered",
+    374
+   ],
+   [
+    "Pantry",
+    "returned",
+    22
+   ],
+   [
+    "Pantry",
+    "shipped",
+    20
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Bakery",
+    "cancelled",
+    12
+   ],
+   [
+    "Bakery",
+    "delivered",
+    251
+   ],
+   [
+    "Bakery",
+    "returned",
+    10
+   ],
+   [
+    "Bakery",
+    "shipped",
+    3
+   ],
+   [
+    "Crafts",
+    "cancelled",
+    11
+   ],
+   [
+    "Crafts",
+    "delivered",
+    248
+   ],
+   [
+    "Crafts",
+    "returned",
+    11
+   ],
+   [
+    "Crafts",
+    "shipped",
+    6
+   ],
+   [
+    "Dairy and eggs",
+    "cancelled",
+    11
+   ],
+   [
+    "Dairy and eggs",
+    "delivered",
+    266
+   ],
+   [
+    "Dairy and eggs",
+    "returned",
+    15
+   ],
+   [
+    "Dairy and eggs",
+    "shipped",
+    7
+   ],
+   [
+    "Drinks",
+    "cancelled",
+    15
+   ],
+   [
+    "Drinks",
+    "delivered",
+    230
+   ],
+   [
+    "Drinks",
+    "returned",
+    11
+   ],
+   [
+    "Drinks",
+    "shipped",
+    9
+   ],
+   [
+    "Fruit and vegetables",
+    "cancelled",
+    14
+   ],
+   [
+    "Fruit and vegetables",
+    "delivered",
+    354
+   ],
+   [
+    "Fruit and vegetables",
+    "returned",
+    17
+   ],
+   [
+    "Fruit and vegetables",
+    "shipped",
+    4
+   ],
+   [
+    "Pantry",
+    "cancelled",
+    16
+   ],
+   [
+    "Pantry",
+    "delivered",
+    374
+   ],
+   [
+    "Pantry",
+    "returned",
+    22
+   ],
+   [
+    "Pantry",
+    "shipped",
+    20
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_where_rows": {
+  "sql": "SELECT COUNT(*) AS lines_kept FROM sales WHERE status IN ('delivered', 'shipped');",
+  "psql": "lines_kept \n------------\n       1772\n(1 row)",
+  "cols": [
+   "lines_kept"
+  ],
+  "rows": [
+   [
+    1772
+   ]
+  ],
+  "duck_rows": [
+   [
+    1772
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_where_error": {
+  "sql": "SELECT customer_name, COUNT(DISTINCT order_id) AS orders FROM sales WHERE COUNT(DISTINCT order_id) >= 10 GROUP BY customer_name;",
+  "psql": "ERROR:  aggregate functions are not allowed in WHERE\nLINE 1: ...UNT(DISTINCT order_id) AS orders FROM sales WHERE COUNT(DIST...\n                                                             ^",
+  "error": "aggregate functions are not allowed in WHERE\nLINE 1: ...UNT(DISTINCT order_id) AS orders FROM sales WHERE COUNT(DIST...\n                                                             ^",
+  "duck_error": "Binder Error: WHERE clause cannot contain aggregates!"
+ },
+ "l3_having": {
+  "sql": "SELECT customer_name, COUNT(DISTINCT order_id) AS orders FROM sales WHERE status IN ('delivered', 'shipped')\nGROUP BY customer_name HAVING COUNT(DISTINCT order_id) >= 10 ORDER BY orders DESC, customer_name;",
+  "psql": "customer_name | orders \n---------------+--------\n Marina Rubio  |     10\n Víctor Cano   |     10\n Víctor Moreno |     10\n(3 rows)",
+  "cols": [
+   "customer_name",
+   "orders"
+  ],
+  "rows": [
+   [
+    "Marina Rubio",
+    10
+   ],
+   [
+    "Víctor Cano",
+    10
+   ],
+   [
+    "Víctor Moreno",
+    10
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Marina Rubio",
+    10
+   ],
+   [
+    "Víctor Cano",
+    10
+   ],
+   [
+    "Víctor Moreno",
+    10
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_alias_having_error": {
+  "sql": "SELECT customer_name, COUNT(DISTINCT order_id) AS orders FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY customer_name HAVING orders >= 10;",
+  "psql": "ERROR:  column \"orders\" does not exist\nLINE 1: ...ivered', 'shipped') GROUP BY customer_name HAVING orders >= ...\n                                                             ^\nHINT:  Perhaps you meant to reference the column \"sales.order_id\".",
+  "error": "column \"orders\" does not exist\nLINE 1: ...ivered', 'shipped') GROUP BY customer_name HAVING orders >= ...\n                                                             ^\nHINT:  Perhaps you meant to reference the column \"sales.order_id\".",
+  "duck_rows": [
+   [
+    "Víctor Cano",
+    10
+   ],
+   [
+    "Víctor Moreno",
+    10
+   ],
+   [
+    "Marina Rubio",
+    10
+   ]
+  ]
+ },
+ "l3_alias_where_error": {
+  "sql": "SELECT product, unit_price * quantity AS line_value FROM sales WHERE line_value > 50;",
+  "psql": "ERROR:  column \"line_value\" does not exist\nLINE 1: ...t_price * quantity AS line_value FROM sales WHERE line_value...\n                                                             ^",
+  "error": "column \"line_value\" does not exist\nLINE 1: ...t_price * quantity AS line_value FROM sales WHERE line_value...\n                                                             ^",
+  "duck_rows": [
+   [
+    "Esparto basket",
+    74.0
+   ],
+   [
+    "Almond cake",
+    57.0
+   ],
+   [
+    "Olive oil 1 L",
+    58.8
+   ],
+   [
+    "Ceramic bowl",
+    56.0
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Almond cake",
+    57.0
+   ],
+   [
+    "Esparto basket",
+    92.5
+   ],
+   [
+    "Vermouth 1 L",
+    56.4
+   ],
+   [
+    "Almond cake",
+    57.0
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Ceramic bowl",
+    56.0
+   ],
+   [
+    "Ceramic bowl",
+    70.0
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Esparto basket",
+    74.0
+   ],
+   [
+    "Ceramic bowl",
+    84.0
+   ],
+   [
+    "Esparto basket",
+    55.5
+   ],
+   [
+    "Esparto basket",
+    74.0
+   ]
+  ]
+ },
+ "l3_alias_order_ok": {
+  "sql": "SELECT product, SUM(unit_price * quantity) AS revenue FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY product ORDER BY revenue DESC LIMIT 5;",
+  "psql": "product        | revenue \n-----------------------+---------\n Esparto basket        | 1683.50\n Ceramic bowl          | 1148.00\n Olive oil 1 L         | 1127.00\n Manchego cheese 250 g |  945.00\n Almond cake           |  940.50\n(5 rows)",
+  "cols": [
+   "product",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Esparto basket",
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    945.0
+   ],
+   [
+    "Almond cake",
+    940.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Esparto basket",
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    945.0
+   ],
+   [
+    "Almond cake",
+    940.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_top5_products": {
+  "sql": "SELECT product, SUM(unit_price * quantity) AS revenue FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY product ORDER BY revenue DESC LIMIT 5;",
+  "psql": "product        | revenue \n-----------------------+---------\n Esparto basket        | 1683.50\n Ceramic bowl          | 1148.00\n Olive oil 1 L         | 1127.00\n Manchego cheese 250 g |  945.00\n Almond cake           |  940.50\n(5 rows)",
+  "cols": [
+   "product",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Esparto basket",
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    945.0
+   ],
+   [
+    "Almond cake",
+    940.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Esparto basket",
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    945.0
+   ],
+   [
+    "Almond cake",
+    940.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_more3": {
+  "sql": "SELECT COUNT(*) AS customers_with_more_than_3_orders FROM (SELECT customer_name FROM sales GROUP BY customer_name HAVING COUNT(DISTINCT order_id) > 3) AS t;",
+  "psql": "customers_with_more_than_3_orders \n-----------------------------------\n                                94\n(1 row)",
+  "cols": [
+   "customers_with_more_than_3_orders"
+  ],
+  "rows": [
+   [
+    94
+   ]
+  ],
+  "duck_rows": [
+   [
+    94
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_more3_list": {
+  "sql": "SELECT customer_name, COUNT(DISTINCT order_id) AS orders FROM sales GROUP BY customer_name HAVING COUNT(DISTINCT order_id) > 3 ORDER BY orders DESC, customer_name LIMIT 5;",
+  "psql": "customer_name | orders \n---------------+--------\n Lucía Moreno  |     11\n Marina Gil    |     11\n Marina Rubio  |     11\n Víctor Cano   |     11\n Aitana Romero |     10\n(5 rows)",
+  "cols": [
+   "customer_name",
+   "orders"
+  ],
+  "rows": [
+   [
+    "Lucía Moreno",
+    11
+   ],
+   [
+    "Marina Gil",
+    11
+   ],
+   [
+    "Marina Rubio",
+    11
+   ],
+   [
+    "Víctor Cano",
+    11
+   ],
+   [
+    "Aitana Romero",
+    10
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Lucía Moreno",
+    11
+   ],
+   [
+    "Marina Gil",
+    11
+   ],
+   [
+    "Marina Rubio",
+    11
+   ],
+   [
+    "Víctor Cano",
+    11
+   ],
+   [
+    "Aitana Romero",
+    10
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_groups_kept": {
+  "sql": "SELECT COUNT(DISTINCT customer_name) AS customers_with_kept_orders FROM sales WHERE status IN ('delivered', 'shipped');",
+  "psql": "customers_with_kept_orders \n----------------------------\n                        154\n(1 row)",
+  "cols": [
+   "customers_with_kept_orders"
+  ],
+  "rows": [
+   [
+    154
+   ]
+  ],
+  "duck_rows": [
+   [
+    154
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_limit_offset": {
+  "sql": "SELECT product, unit_price FROM sales GROUP BY product, unit_price ORDER BY unit_price DESC LIMIT 2 OFFSET 3;",
+  "psql": "product    | unit_price \n--------------+------------\n Almond cake  |       9.50\n Vermouth 1 L |       9.40\n(2 rows)",
+  "cols": [
+   "product",
+   "unit_price"
+  ],
+  "rows": [
+   [
+    "Almond cake",
+    9.5
+   ],
+   [
+    "Vermouth 1 L",
+    9.4
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Almond cake",
+    9.5
+   ],
+   [
+    "Vermouth 1 L",
+    9.4
+   ]
+  ],
+  "duck_same": true
+ },
+ "l3_mysql_limit": {
+  "sql": "SELECT product FROM sales LIMIT 3, 2;",
+  "psql": "ERROR:  LIMIT #,# syntax is not supported\nLINE 1: SELECT product FROM sales LIMIT 3, 2;\n                                  ^\nHINT:  Use separate LIMIT and OFFSET clauses.",
+  "error": "LIMIT #,# syntax is not supported\nLINE 1: SELECT product FROM sales LIMIT 3, 2;\n                                  ^\nHINT:  Use separate LIMIT and OFFSET clauses.",
+  "duck_error": "Parser Error: syntax error at or near \",\""
+ },
+ "e3_step_from": {
+  "sql": "SELECT COUNT(*) AS rows_after_from FROM sales;",
+  "psql": "rows_after_from \n-----------------\n            1937\n(1 row)",
+  "cols": [
+   "rows_after_from"
+  ],
+  "rows": [
+   [
+    1937
+   ]
+  ],
+  "duck_rows": [
+   [
+    1937
+   ]
+  ],
+  "duck_same": true
+ },
+ "e3_step_where": {
+  "sql": "SELECT COUNT(*) AS rows_after_where FROM sales WHERE status IN ('delivered', 'shipped');",
+  "psql": "rows_after_where \n------------------\n             1772\n(1 row)",
+  "cols": [
+   "rows_after_where"
+  ],
+  "rows": [
+   [
+    1772
+   ]
+  ],
+  "duck_rows": [
+   [
+    1772
+   ]
+  ],
+  "duck_same": true
+ },
+ "e3_step_group": {
+  "sql": "SELECT COUNT(*) AS groups_after_group_by FROM (SELECT customer_name FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY customer_name) AS g;",
+  "psql": "groups_after_group_by \n-----------------------\n                   154\n(1 row)",
+  "cols": [
+   "groups_after_group_by"
+  ],
+  "rows": [
+   [
+    154
+   ]
+  ],
+  "duck_rows": [
+   [
+    154
+   ]
+  ],
+  "duck_same": true
+ },
+ "e3_step_having": {
+  "sql": "SELECT COUNT(*) AS groups_after_having FROM (SELECT customer_name FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY customer_name HAVING COUNT(DISTINCT order_id) >= 10) AS g;",
+  "psql": "groups_after_having \n---------------------\n                   3\n(1 row)",
+  "cols": [
+   "groups_after_having"
+  ],
+  "rows": [
+   [
+    3
+   ]
+  ],
+  "duck_rows": [
+   [
+    3
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_status_split": {
+  "sql": "SELECT status, COUNT(DISTINCT order_id) AS orders, SUM(unit_price * quantity) AS sales_value FROM sales GROUP BY status ORDER BY orders DESC;",
+  "psql": "status   | orders | sales_value \n-----------+--------+-------------\n delivered |    634 |    18410.90\n cancelled |     33 |      791.20\n returned  |     30 |      967.30\n shipped   |     21 |      595.10\n(4 rows)",
+  "cols": [
+   "status",
+   "orders",
+   "sales_value"
+  ],
+  "rows": [
+   [
+    "delivered",
+    634,
+    18410.9
+   ],
+   [
+    "cancelled",
+    33,
+    791.2
+   ],
+   [
+    "returned",
+    30,
+    967.3
+   ],
+   [
+    "shipped",
+    21,
+    595.1
+   ]
+  ],
+  "duck_rows": [
+   [
+    "delivered",
+    634,
+    18410.9
+   ],
+   [
+    "cancelled",
+    33,
+    791.2
+   ],
+   [
+    "returned",
+    30,
+    967.3
+   ],
+   [
+    "shipped",
+    21,
+    595.1
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_headline": {
+  "sql": "SELECT COUNT(DISTINCT order_id) AS orders, COUNT(DISTINCT customer_email) AS customers, SUM(quantity) AS units,\n       SUM(unit_price * quantity) AS revenue, ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket\nFROM sales WHERE status IN ('delivered', 'shipped');",
+  "psql": "orders | customers | units | revenue  | avg_basket \n--------+-----------+-------+----------+------------\n    655 |       154 |  3486 | 19006.00 |      29.02\n(1 row)",
+  "cols": [
+   "orders",
+   "customers",
+   "units",
+   "revenue",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    655,
+    154,
+    3486,
+    19006.0,
+    29.02
+   ]
+  ],
+  "duck_rows": [
+   [
+    655,
+    154,
+    3486,
+    19006.0,
+    29.02
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_month": {
+  "sql": "SELECT EXTRACT(YEAR FROM order_date) AS year, EXTRACT(MONTH FROM order_date) AS month,\n       COUNT(DISTINCT order_id) AS orders, SUM(unit_price * quantity) AS revenue,\n       ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket\nFROM sales WHERE status IN ('delivered', 'shipped')\nGROUP BY EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date) ORDER BY year, month;",
+  "psql": "year | month | orders | revenue | avg_basket \n------+-------+--------+---------+------------\n 2026 |     9 |    201 | 5908.50 |      29.40\n 2026 |    10 |    272 | 7716.00 |      28.37\n 2026 |    11 |    182 | 5381.50 |      29.57\n(3 rows)",
+  "cols": [
+   "year",
+   "month",
+   "orders",
+   "revenue",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    2026.0,
+    9.0,
+    201,
+    5908.5,
+    29.4
+   ],
+   [
+    2026.0,
+    10.0,
+    272,
+    7716.0,
+    28.37
+   ],
+   [
+    2026.0,
+    11.0,
+    182,
+    5381.5,
+    29.57
+   ]
+  ],
+  "duck_rows": [
+   [
+    2026,
+    9,
+    201,
+    5908.5,
+    29.4
+   ],
+   [
+    2026,
+    10,
+    272,
+    7716.0,
+    28.37
+   ],
+   [
+    2026,
+    11,
+    182,
+    5381.5,
+    29.57
+   ]
+  ],
+  "duck_same": false
+ },
+ "r_category": {
+  "sql": "SELECT category, COUNT(DISTINCT order_id) AS orders, SUM(quantity) AS units, SUM(unit_price * quantity) AS revenue\nFROM sales WHERE status IN ('delivered', 'shipped') GROUP BY category ORDER BY revenue DESC;",
+  "psql": "category       | orders | units | revenue \n----------------------+--------+-------+---------\n Crafts               |    217 |   475 | 4867.50\n Pantry               |    316 |   790 | 4202.10\n Dairy and eggs       |    238 |   544 | 2631.00\n Bakery               |    224 |   501 | 2597.60\n Drinks               |    209 |   485 | 2590.60\n Fruit and vegetables |    286 |   691 | 2117.20\n(6 rows)",
+  "cols": [
+   "category",
+   "orders",
+   "units",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Crafts",
+    217,
+    475,
+    4867.5
+   ],
+   [
+    "Pantry",
+    316,
+    790,
+    4202.1
+   ],
+   [
+    "Dairy and eggs",
+    238,
+    544,
+    2631.0
+   ],
+   [
+    "Bakery",
+    224,
+    501,
+    2597.6
+   ],
+   [
+    "Drinks",
+    209,
+    485,
+    2590.6
+   ],
+   [
+    "Fruit and vegetables",
+    286,
+    691,
+    2117.2
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Crafts",
+    217,
+    475,
+    4867.5
+   ],
+   [
+    "Pantry",
+    316,
+    790,
+    4202.1
+   ],
+   [
+    "Dairy and eggs",
+    238,
+    544,
+    2631.0
+   ],
+   [
+    "Bakery",
+    224,
+    501,
+    2597.6
+   ],
+   [
+    "Drinks",
+    209,
+    485,
+    2590.6
+   ],
+   [
+    "Fruit and vegetables",
+    286,
+    691,
+    2117.2
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_month_category": {
+  "sql": "SELECT EXTRACT(MONTH FROM order_date) AS month, category, SUM(unit_price * quantity) AS revenue\nFROM sales WHERE status IN ('delivered', 'shipped') GROUP BY EXTRACT(MONTH FROM order_date), category ORDER BY month, category;",
+  "psql": "month |       category       | revenue \n-------+----------------------+---------\n     9 | Bakery               |  885.40\n     9 | Crafts               | 1306.50\n     9 | Dairy and eggs       |  831.90\n     9 | Drinks               |  697.70\n     9 | Fruit and vegetables |  768.40\n     9 | Pantry               | 1418.60\n    10 | Bakery               | 1018.10\n    10 | Crafts               | 1888.50\n    10 | Dairy and eggs       | 1126.10\n    10 | Drinks               | 1098.30\n    10 | Fruit and vegetables |  805.80\n    10 | Pantry               | 1779.20\n    11 | Bakery               |  694.10\n    11 | Crafts               | 1672.50\n    11 | Dairy and eggs       |  673.00\n    11 | Drinks               |  794.60\n    11 | Fruit and vegetables |  543.00\n    11 | Pantry               | 1004.30\n(18 rows)",
+  "cols": [
+   "month",
+   "category",
+   "revenue"
+  ],
+  "rows": [
+   [
+    9.0,
+    "Bakery",
+    885.4
+   ],
+   [
+    9.0,
+    "Crafts",
+    1306.5
+   ],
+   [
+    9.0,
+    "Dairy and eggs",
+    831.9
+   ],
+   [
+    9.0,
+    "Drinks",
+    697.7
+   ],
+   [
+    9.0,
+    "Fruit and vegetables",
+    768.4
+   ],
+   [
+    9.0,
+    "Pantry",
+    1418.6
+   ],
+   [
+    10.0,
+    "Bakery",
+    1018.1
+   ],
+   [
+    10.0,
+    "Crafts",
+    1888.5
+   ],
+   [
+    10.0,
+    "Dairy and eggs",
+    1126.1
+   ],
+   [
+    10.0,
+    "Drinks",
+    1098.3
+   ],
+   [
+    10.0,
+    "Fruit and vegetables",
+    805.8
+   ],
+   [
+    10.0,
+    "Pantry",
+    1779.2
+   ],
+   [
+    11.0,
+    "Bakery",
+    694.1
+   ],
+   [
+    11.0,
+    "Crafts",
+    1672.5
+   ],
+   [
+    11.0,
+    "Dairy and eggs",
+    673.0
+   ],
+   [
+    11.0,
+    "Drinks",
+    794.6
+   ],
+   [
+    11.0,
+    "Fruit and vegetables",
+    543.0
+   ],
+   [
+    11.0,
+    "Pantry",
+    1004.3
+   ]
+  ],
+  "duck_rows": [
+   [
+    9,
+    "Bakery",
+    885.4
+   ],
+   [
+    9,
+    "Crafts",
+    1306.5
+   ],
+   [
+    9,
+    "Dairy and eggs",
+    831.9
+   ],
+   [
+    9,
+    "Drinks",
+    697.7
+   ],
+   [
+    9,
+    "Fruit and vegetables",
+    768.4
+   ],
+   [
+    9,
+    "Pantry",
+    1418.6
+   ],
+   [
+    10,
+    "Bakery",
+    1018.1
+   ],
+   [
+    10,
+    "Crafts",
+    1888.5
+   ],
+   [
+    10,
+    "Dairy and eggs",
+    1126.1
+   ],
+   [
+    10,
+    "Drinks",
+    1098.3
+   ],
+   [
+    10,
+    "Fruit and vegetables",
+    805.8
+   ],
+   [
+    10,
+    "Pantry",
+    1779.2
+   ],
+   [
+    11,
+    "Bakery",
+    694.1
+   ],
+   [
+    11,
+    "Crafts",
+    1672.5
+   ],
+   [
+    11,
+    "Dairy and eggs",
+    673.0
+   ],
+   [
+    11,
+    "Drinks",
+    794.6
+   ],
+   [
+    11,
+    "Fruit and vegetables",
+    543.0
+   ],
+   [
+    11,
+    "Pantry",
+    1004.3
+   ]
+  ],
+  "duck_same": false
+ },
+ "r_top5": {
+  "sql": "SELECT product, category, SUM(quantity) AS units, SUM(unit_price * quantity) AS revenue\nFROM sales WHERE status IN ('delivered', 'shipped') GROUP BY product, category ORDER BY revenue DESC, product LIMIT 5;",
+  "psql": "product        |    category    | units | revenue \n-----------------------+----------------+-------+---------\n Esparto basket        | Crafts         |    91 | 1683.50\n Ceramic bowl          | Crafts         |    82 | 1148.00\n Olive oil 1 L         | Pantry         |   115 | 1127.00\n Manchego cheese 250 g | Dairy and eggs |   126 |  945.00\n Almond cake           | Bakery         |    99 |  940.50\n(5 rows)",
+  "cols": [
+   "product",
+   "category",
+   "units",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Esparto basket",
+    "Crafts",
+    91,
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    "Crafts",
+    82,
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    "Pantry",
+    115,
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    "Dairy and eggs",
+    126,
+    945.0
+   ],
+   [
+    "Almond cake",
+    "Bakery",
+    99,
+    940.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Esparto basket",
+    "Crafts",
+    91,
+    1683.5
+   ],
+   [
+    "Ceramic bowl",
+    "Crafts",
+    82,
+    1148.0
+   ],
+   [
+    "Olive oil 1 L",
+    "Pantry",
+    115,
+    1127.0
+   ],
+   [
+    "Manchego cheese 250 g",
+    "Dairy and eggs",
+    126,
+    945.0
+   ],
+   [
+    "Almond cake",
+    "Bakery",
+    99,
+    940.5
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_bottom3": {
+  "sql": "SELECT product, category, SUM(quantity) AS units, SUM(unit_price * quantity) AS revenue\nFROM sales WHERE status IN ('delivered', 'shipped') GROUP BY product, category ORDER BY revenue ASC, product LIMIT 3;",
+  "psql": "product    |       category       | units | revenue \n--------------+----------------------+-------+---------\n Lettuce      | Fruit and vegetables |    90 |  108.00\n Paprika 75 g | Pantry               |    71 |  184.60\n Lentils 1 kg | Pantry               |    80 |  216.00\n(3 rows)",
+  "cols": [
+   "product",
+   "category",
+   "units",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Lettuce",
+    "Fruit and vegetables",
+    90,
+    108.0
+   ],
+   [
+    "Paprika 75 g",
+    "Pantry",
+    71,
+    184.6
+   ],
+   [
+    "Lentils 1 kg",
+    "Pantry",
+    80,
+    216.0
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Lettuce",
+    "Fruit and vegetables",
+    90,
+    108.0
+   ],
+   [
+    "Paprika 75 g",
+    "Pantry",
+    71,
+    184.6
+   ],
+   [
+    "Lentils 1 kg",
+    "Pantry",
+    80,
+    216.0
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_null_kept": {
+  "sql": "SELECT COUNT(*) AS lines_without_quantity FROM sales WHERE status IN ('delivered', 'shipped') AND quantity IS NULL;",
+  "psql": "lines_without_quantity \n------------------------\n                      9\n(1 row)",
+  "cols": [
+   "lines_without_quantity"
+  ],
+  "rows": [
+   [
+    9
+   ]
+  ],
+  "duck_rows": [
+   [
+    9
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_check_month_sum": {
+  "sql": "SELECT SUM(revenue) AS total_of_months FROM (SELECT EXTRACT(MONTH FROM order_date) AS month, SUM(unit_price * quantity) AS revenue FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY EXTRACT(MONTH FROM order_date)) AS m;",
+  "psql": "total_of_months \n-----------------\n        19006.00\n(1 row)",
+  "cols": [
+   "total_of_months"
+  ],
+  "rows": [
+   [
+    19006.0
+   ]
+  ],
+  "duck_rows": [
+   [
+    19006.0
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_check_cat_sum": {
+  "sql": "SELECT SUM(revenue) AS total_of_categories FROM (SELECT category, SUM(unit_price * quantity) AS revenue FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY category) AS c;",
+  "psql": "total_of_categories \n---------------------\n            19006.00\n(1 row)",
+  "cols": [
+   "total_of_categories"
+  ],
+  "rows": [
+   [
+    19006.0
+   ]
+  ],
+  "duck_rows": [
+   [
+    19006.0
+   ]
+  ],
+  "duck_same": true
+ },
+ "r_best_month_cat": {
+  "sql": "SELECT EXTRACT(MONTH FROM order_date) AS month, category, SUM(unit_price * quantity) AS revenue FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY EXTRACT(MONTH FROM order_date), category ORDER BY revenue DESC LIMIT 3;",
+  "psql": "month | category | revenue \n-------+----------+---------\n    10 | Crafts   | 1888.50\n    10 | Pantry   | 1779.20\n    11 | Crafts   | 1672.50\n(3 rows)",
+  "cols": [
+   "month",
+   "category",
+   "revenue"
+  ],
+  "rows": [
+   [
+    10.0,
+    "Crafts",
+    1888.5
+   ],
+   [
+    10.0,
+    "Pantry",
+    1779.2
+   ],
+   [
+    11.0,
+    "Crafts",
+    1672.5
+   ]
+  ],
+  "duck_rows": [
+   [
+    10,
+    "Crafts",
+    1888.5
+   ],
+   [
+    10,
+    "Pantry",
+    1779.2
+   ],
+   [
+    11,
+    "Crafts",
+    1672.5
+   ]
+  ],
+  "duck_same": false
+ },
+ "r_payment": {
+  "sql": "SELECT payment_method, COUNT(DISTINCT order_id) AS orders, ROUND(SUM(unit_price * quantity) / COUNT(DISTINCT order_id), 2) AS avg_basket FROM sales WHERE status IN ('delivered', 'shipped') GROUP BY payment_method ORDER BY orders DESC;",
+  "psql": "payment_method  | orders | avg_basket \n------------------+--------+------------\n card             |    358 |      29.54\n Bizum            |    181 |      26.99\n cash on delivery |     63 |      29.59\n transfer         |     53 |      31.73\n(4 rows)",
+  "cols": [
+   "payment_method",
+   "orders",
+   "avg_basket"
+  ],
+  "rows": [
+   [
+    "card",
+    358,
+    29.54
+   ],
+   [
+    "Bizum",
+    181,
+    26.99
+   ],
+   [
+    "cash on delivery",
+    63,
+    29.59
+   ],
+   [
+    "transfer",
+    53,
+    31.73
+   ]
+  ],
+  "duck_rows": [
+   [
+    "card",
+    358,
+    29.54
+   ],
+   [
+    "Bizum",
+    181,
+    26.99
+   ],
+   [
+    "cash on delivery",
+    63,
+    29.59
+   ],
+   [
+    "transfer",
+    53,
+    31.73
+   ]
+  ],
+  "duck_same": true
+ },
+ "raw_city": {
+  "sql": "SELECT city, COUNT(*) AS lines FROM orders_flat WHERE lower(trim(city)) = 'madrid' GROUP BY city ORDER BY lines DESC;",
+  "psql": "city   | lines \n---------+-------\n Madrid  |   981\n MADRID  |    23\n madrid  |    14\n Madrid  |     9\n(4 rows)",
+  "cols": [
+   "city",
+   "lines"
+  ],
+  "rows": [
+   [
+    "Madrid",
+    981
+   ],
+   [
+    "MADRID",
+    23
+   ],
+   [
+    "madrid",
+    14
+   ],
+   [
+    "Madrid ",
+    9
+   ]
+  ],
+  "duck_rows": [
+   [
+    "Madrid",
+    981
+   ],
+   [
+    "MADRID",
+    23
+   ],
+   [
+    "madrid",
+    14
+   ],
+   [
+    "Madrid ",
+    9
+   ]
+  ],
+  "duck_same": true
+ }
+}
