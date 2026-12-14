@@ -1,0 +1,9 @@
+statistic,value_eur
+count (orders),654
+mean,29.06
+std,21.67
+min,1.2
+25%,13.12
+50% (median),24.1
+75%,39.25
+max,131.7

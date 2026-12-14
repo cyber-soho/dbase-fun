@@ -1,0 +1,5 @@
+payment_method,orders,mean_eur,median_eur
+card,358,29.54,23.8
+Bizum,180,27.14,24.1
+cash on delivery,63,29.59,22.2
+transfer,53,31.73,26.4

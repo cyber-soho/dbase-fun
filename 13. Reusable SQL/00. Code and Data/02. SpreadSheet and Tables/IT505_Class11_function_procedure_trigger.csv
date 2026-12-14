@@ -1,0 +1,7 @@
+question,function,procedure,trigger
+Who starts it?,a query (SELECT …),CALL,"an event: INSERT, UPDATE or DELETE"
+What comes back?,one value or a table,no value (it does a job),nothing to a person
+Use it for,an answer,a job that changes data,a rule that must always run
+Transactions inside,no COMMIT / ROLLBACK,may COMMIT / ROLLBACK (PostgreSQL 11+),runs inside the statement's transaction
+Today's example,customer_total(111) = 397.90,"record_daily_sales(2026-11-19) = 13 orders, 438.40",price 9.80 → 10.20 logged in price_history
+SQL Server,scalar or table-valued function,EXEC procedure_name (Transact-SQL),CREATE TRIGGER (Transact-SQL)
