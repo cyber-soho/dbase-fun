@@ -1,5 +1,0 @@
-method,input,rows_returned,rows_expected
-glued text,Honey 500 g,1,1
-glued text,x' OR '1'='1,35,0
-parameter ($1 + USING),Honey 500 g,1,1
-parameter ($1 + USING),x' OR '1'='1,0,0

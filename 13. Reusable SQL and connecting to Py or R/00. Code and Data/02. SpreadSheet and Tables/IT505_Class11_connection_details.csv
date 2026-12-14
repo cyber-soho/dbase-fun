@@ -1,6 +1,0 @@
-detail,reference_value,where_it_comes_from
-host,localhost,PGHOST or default
-port,5432,PGPORT or default
-database,mercadillo,PGDATABASE or default
-user,postgres (a read-only role is better at work),PGUSER or default
-password,never in the file,"PGPASSWORD, the .pgpass file, or getpass()"
