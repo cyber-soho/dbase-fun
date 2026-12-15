@@ -1,0 +1,36 @@
+product_id,name,category_id,producer_id,unit_price
+1,Ceramic bowl,2,15,14.00
+2,Craft beer 33 cl,4,3,2.80
+3,Red wine 75 cl,4,2,8.90
+4,Chickpeas 1 kg,6,12,2.80
+5,Avocados 3 units,5,7,4.50
+6,Wooden spoon,2,6,5.50
+7,Tomatoes 1 kg,5,11,2.90
+8,"Olive-oil tortas, 6 units",1,10,3.50
+9,Saffron 1 g,6,1,7.20
+10,Tomato preserve 500 g,6,5,3.30
+11,Lettuce,5,7,1.20
+12,Honey 500 g,6,4,6.90
+13,Croissants 4 units,1,13,4.80
+14,Potatoes 3 kg,5,11,3.10
+15,Oranges 2 kg,5,11,3.60
+16,Butter 250 g,3,9,3.40
+17,Linen tea towel,2,15,8.00
+18,Lentils 1 kg,6,12,2.70
+19,Manchego cheese 250 g,3,14,7.50
+20,Horchata 1 L,4,13,3.60
+21,Vermouth 1 L,4,2,9.40
+22,Almonds 200 g,6,8,5.40
+23,Esparto basket,2,6,18.50
+24,Goat cheese 200 g,3,14,5.90
+25,Strawberries 500 g,5,7,3.80
+26,Beeswax candle,2,4,6.50
+27,Orange juice 1 L,4,7,3.90
+28,Free-range eggs 12 units,3,9,4.10
+29,Sourdough loaf,1,10,4.20
+30,Paprika 75 g,6,12,2.60
+31,Almond cake,1,13,9.50
+32,Olive oil 1 L,6,1,9.80
+33,Apples 1 kg,5,11,2.40
+34,Rye bread,1,10,3.90
+35,Yoghurt 4 units,3,9,3.20
