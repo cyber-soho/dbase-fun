@@ -1,0 +1,155 @@
+customer_id,name,email,city,referred_by
+1,Leo Jiménez,leo.jimenez@correo.example,Madrid,
+2,Jorge Gil,jorge.gil@correo.example,Madrid,
+3,Lola Cano,lola.cano@correo.example,Leganés,135
+4,Martina García,martina.garcia@correo.example,Madrid,
+5,Martina Jiménez,martina.jimenez@correo.example,Madrid,
+6,Olga Blanco,olga.blanco@correo.example,Leganés,132
+7,Jorge Gutiérrez,jorge.gutierrez@correo.example,Madrid,123
+8,Rocío Torres,rocio.torres@correo.example,Madrid,
+9,Noa Ramos,noa.ramos@correo.example,Madrid,
+10,Óscar Hernández,oscar.hernandez@correo.example,Madrid,
+11,Beatriz Sanz,beatriz.sanz@correo.example,Madrid,29
+12,Irene López,irene.lopez@correo.example,Móstoles,14
+13,Noa Cortés,noa.cortes@correo.example,Pozuelo de Alarcón,78
+14,Irene Marín,irene.marin@correo.example,Las Rozas,154
+15,Manuel Hernández,manuel.hernandez@correo.example,Madrid,52
+16,Daniel Gutiérrez,daniel.gutierrez@correo.example,Madrid,98
+17,Paula Gil,paula.gil@correo.example,Madrid,9
+18,Alba Alonso,alba.alonso@correo.example,Móstoles,111
+19,Lucía Martín,lucia.martin@correo.example,Las Rozas,37
+20,Adrián Prieto,adrian.prieto@correo.example,Alcalá de Henares,123
+21,Valeria Ramos,valeria.ramos@correo.example,Madrid,154
+22,Hugo Torres,hugo.torres@correo.example,Madrid,152
+23,Diego Navarro,diego.navarro@correo.example,Getafe,18
+24,Lola Moreno,lola.moreno@correo.example,Madrid,60
+25,Marina Gil,marina.gil@correo.example,Madrid,
+26,Jorge Medina,jorge.medina@correo.example,Leganés,
+27,Marina Sánchez,marina.sanchez@correo.example,Madrid,
+28,Manuel Vázquez,manuel.vazquez@correo.example,Madrid,58
+29,Jorge Vázquez,jorge.vazquez@correo.example,Getafe,
+30,Tomás Sanz,tomas.sanz@correo.example,Alcobendas,126
+31,Iván Jiménez,ivan.jimenez@correo.example,Getafe,
+32,Leo Gutiérrez,leo.gutierrez@correo.example,Madrid,87
+33,Marina Sanz,marina.sanz@correo.example,Madrid,98
+34,Tomás Ramírez,tomas.ramirez@correo.example,Móstoles,
+35,Raúl Medina,raul.medina@correo.example,Getafe,46
+36,Beatriz Hernández,beatriz.hernandez@correo.example,Madrid,113
+37,Raúl Moreno,raul.moreno@correo.example,Getafe,
+38,Alba Medina,alba.medina@correo.example,Madrid,117
+39,Tomás Ruiz,tomas.ruiz@correo.example,Leganés,88
+40,Aitana Ramos,aitana.ramos@correo.example,Madrid,62
+41,Alba Fernández,alba.fernandez@correo.example,Alcobendas,89
+42,Inés Alonso,ines.alonso@correo.example,Madrid,135
+43,Inés García,ines.garcia@correo.example,Madrid,61
+44,Aitana Gil,aitana.gil@correo.example,Madrid,22
+45,Tomás Marín,tomas.marin@correo.example,Las Rozas,103
+46,Gonzalo Pérez,gonzalo.perez@correo.example,Madrid,
+47,Irene Gutiérrez,irene.gutierrez@correo.example,Madrid,
+48,Leo Gil,leo.gil@correo.example,Móstoles,
+49,Leo Cano,leo.cano@correo.example,Pozuelo de Alarcón,98
+50,Javier Molina,javier.molina@correo.example,Getafe,
+51,Olga Jiménez,olga.jimenez@correo.example,Madrid,38
+52,Rubén Jiménez,ruben.jimenez@correo.example,Alcalá de Henares,135
+53,Daniel Gómez,daniel.gomez@correo.example,Madrid,
+54,Claudia Pérez,claudia.perez@correo.example,Alcalá de Henares,
+55,Andrés Fernández,andres.fernandez@correo.example,Leganés,75
+56,Inés Castro,ines.castro@correo.example,Madrid,94
+57,Lucía Lozano,lucia.lozano@correo.example,Alcalá de Henares,95
+58,Beatriz Álvarez,beatriz.alvarez@correo.example,Madrid,
+59,Manuel Cortés,manuel.cortes@correo.example,Madrid,71
+60,Víctor Vázquez,victor.vazquez@correo.example,Alcalá de Henares,98
+61,Jorge Alonso,jorge.alonso@correo.example,Madrid,
+62,Álvaro Gutiérrez,alvaro.gutierrez@correo.example,Alcalá de Henares,
+63,Raúl Torres,raul.torres@correo.example,Madrid,148
+64,Olga Torres,olga.torres@correo.example,Madrid,41
+65,Samuel Cortés,samuel.cortes@correo.example,Getafe,
+66,Tomás Moreno,tomas.moreno@correo.example,Alcobendas,142
+67,Noa Martín,noa.martin@correo.example,Madrid,50
+68,Olga Gutiérrez,olga.gutierrez@correo.example,Alcalá de Henares,110
+69,Valeria Sánchez,valeria.sanchez@correo.example,Las Rozas,
+70,Lola Álvarez,lola.alvarez@correo.example,Madrid,23
+71,Laura Torres,laura.torres@correo.example,Madrid,98
+72,Lola Cortés,lola.cortes@correo.example,Getafe,49
+73,Lucía Álvarez,lucia.alvarez@correo.example,Madrid,
+74,Olga Álvarez,olga.alvarez@correo.example,Madrid,146
+75,Tomás Torres,tomas.torres@correo.example,Las Rozas,98
+76,Hugo Sánchez,hugo.sanchez@correo.example,Madrid,129
+77,Raúl Muñoz,raul.munoz@correo.example,Madrid,54
+78,Beatriz García,beatriz.garcia@correo.example,Pozuelo de Alarcón,
+79,Jorge Lozano,jorge.lozano@correo.example,Alcobendas,50
+80,Noa Ruiz,noa.ruiz@correo.example,Madrid,138
+81,Gonzalo Cano,gonzalo.cano@correo.example,Madrid,89
+82,Valeria Vázquez,valeria.vazquez@correo.example,Madrid,
+83,Adrián Muñoz,adrian.munoz@correo.example,Madrid,81
+84,Lucía Rubio,lucia.rubio@correo.example,Getafe,55
+85,Samuel Gil,samuel.gil@correo.example,Madrid,118
+86,Marina Pérez,marina.perez@correo.example,Leganés,148
+87,Lola Muñoz,lola.munoz@correo.example,Alcobendas,152
+88,Olga Gil,olga.gil@correo.example,Madrid,
+89,Martina Lozano,martina.lozano@correo.example,Madrid,
+90,Marina Prieto,marina.prieto@correo.example,Madrid,
+91,Sara Gutiérrez,sara.gutierrez@correo.example,Madrid,110
+92,Beatriz Vázquez,beatriz.vazquez@correo.example,Madrid,
+93,Lucía Sánchez,lucia.sanchez@correo.example,Madrid,17
+94,Aitana Romero,aitana.romero@correo.example,Getafe,
+95,Daniel Rubio,daniel.rubio@correo.example,Leganés,
+96,Beatriz Muñoz,beatriz.munoz@correo.example,Alcalá de Henares,
+97,Aitana Muñoz,aitana.munoz@correo.example,Alcobendas,
+98,Rubén Gil,ruben.gil@correo.example,Alcobendas,
+99,Nuria Campos,nuria.campos@correo.example,Madrid,3
+100,Pablo Serrano,pablo.serrano@correo.example,Alcobendas,144
+101,Raúl Álvarez,raul.alvarez@correo.example,Madrid,
+102,Óscar Domínguez,oscar.dominguez@correo.example,Alcobendas,98
+103,Marina Rubio,marina.rubio@correo.example,Madrid,62
+104,Lola Torres,lola.torres@correo.example,Madrid,47
+105,Paula García,paula.garcia@correo.example,Madrid,
+106,Sofía Ortiz,sofia.ortiz@correo.example,Madrid,22
+107,Adrián Gutiérrez,adrian.gutierrez@correo.example,Madrid,88
+108,Elena Vidal,elena.vidal@correo.example,Madrid,43
+109,Laura Sanz,laura.sanz@correo.example,Leganés,
+110,Paula Martín,paula.martin@correo.example,Madrid,94
+111,Víctor Cano,victor.cano@correo.example,Alcobendas,
+112,Gonzalo Alonso,gonzalo.alonso@correo.example,Madrid,
+113,Iván Gil,ivan.gil@correo.example,Getafe,144
+114,Jorge Blanco,jorge.blanco@correo.example,Madrid,128
+115,Víctor Jiménez,victor.jimenez@correo.example,Madrid,
+116,Adrián Núñez,adrian.nunez@correo.example,Madrid,
+117,Mateo Suárez,mateo.suarez@correo.example,Madrid,62
+118,Olga Moreno,olga.moreno@correo.example,Alcobendas,48
+119,Valeria Martín,valeria.martin@correo.example,Getafe,
+120,Gonzalo Ramírez,gonzalo.ramirez@correo.example,Leganés,65
+121,Iván Muñoz,ivan.munoz@correo.example,Madrid,
+122,Rubén Blanco,ruben.blanco@correo.example,Las Rozas,
+123,Óscar Alonso,oscar.alonso@correo.example,Leganés,
+124,Álvaro Martín,alvaro.martin@correo.example,Madrid,
+125,Rocío Domínguez,rocio.dominguez@correo.example,Getafe,
+126,Álvaro Prieto,alvaro.prieto@correo.example,Móstoles,
+127,Víctor Díaz,victor.diaz@correo.example,Madrid,44
+128,Inés Gil,ines.gil@correo.example,Getafe,109
+129,Alba Sánchez,alba.sanchez@correo.example,Madrid,6
+130,Óscar Ramírez,oscar.ramirez@correo.example,Madrid,72
+131,Marta Iglesias,marta.iglesias@correo.example,Madrid,114
+132,Adrián Ruiz,adrian.ruiz@correo.example,Alcobendas,
+133,Laura Núñez,laura.nunez@correo.example,Getafe,
+134,Gonzalo Sánchez,gonzalo.sanchez@correo.example,Leganés,101
+135,Sergio Alonso,sergio.alonso@correo.example,Madrid,139
+136,Martina Prieto,martina.prieto@correo.example,Madrid,
+137,Paula Fernández,paula.fernandez@correo.example,Leganés,21
+138,Víctor Moreno,victor.moreno@correo.example,Alcobendas,111
+139,Manuel Jiménez,manuel.jimenez@correo.example,Las Rozas,
+140,Víctor Sanz,victor.sanz@correo.example,Madrid,44
+141,Tomás Álvarez,tomas.alvarez@correo.example,Alcalá de Henares,14
+142,Laura Fernández,laura.fernandez@correo.example,Madrid,
+143,Laura Cano,laura.cano@correo.example,Móstoles,
+144,Sergio Sánchez,sergio.sanchez@correo.example,Madrid,
+145,Beatriz Ramírez,beatriz.ramirez@correo.example,Madrid,117
+146,Lucía Moreno,lucia.moreno@correo.example,Madrid,
+147,Inés Sánchez,ines.sanchez@correo.example,Madrid,
+148,Laura Vázquez,laura.vazquez@correo.example,Pozuelo de Alarcón,95
+149,Claudia Álvarez,claudia.alvarez@correo.example,Madrid,106
+150,Olga García,olga.garcia@correo.example,Pozuelo de Alarcón,
+151,Laura Gómez,laura.gomez@correo.example,Móstoles,57
+152,Valeria Gil,valeria.gil@correo.example,Las Rozas,111
+153,Lucía Cortés,lucia.cortes@correo.example,Madrid,
+154,Martina Sanz,martina.sanz@correo.example,Móstoles,9
